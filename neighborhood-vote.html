@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – Your Voice Shapes Your Neighborhood</title>
+<meta name="description" content="Cast your votes on what matters most for Cleveland's neighborhoods and see how your priorities compare to your neighbors'.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    --green:#164430;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* This experience's primary accent: Red, with Aqua as the secondary highlight */
+    --accent:#CC1E4B;
+    --accent-dark:#9E1638;
+    --accent-tint:#FBE7EC;
+    --accent-tint-2:#F6CFD9;
+
+    --aqua:#19B9A9;
+    --aqua-tint:#E3F7F4;
+
+    /* Topic category colors (unchanged from the original — all core brand colors) */
+    --cat-blue:#1A8DA9;
+    --cat-aqua:#19B9A9;
+    --cat-orange:#EE7331;
+    --cat-mid:#086C43;
+    --cat-pink:#C0629A;
+    --cat-red:#CC1E4B;
+
+    --bg:#F6F4F5;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(204,30,75,0.16);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.55;overflow-x:hidden}
+  img,svg{display:block}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(246,244,245,0.92);
+    backdrop-filter:blur(6px);z-index:100;gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:11px 22px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-outline-accent{background:transparent;color:var(--accent-dark);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .btn-outline-accent:hover{background:var(--accent);color:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 32px 36px;max-width:760px;margin:0 auto;text-align:center}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:16px}
+  .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.02em;margin-bottom:16px;color:var(--green)}
+  .hero-title em{color:var(--aqua);font-style:normal}
+  .hero-subtitle{font-size:17px;color:var(--ink-soft);line-height:1.6;max-width:560px;margin:0 auto 32px}
+  .hero-stat-row{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-family:var(--font-display);font-weight:700;font-size:27px;color:var(--accent-dark)}
+  .stat-label{font-size:12px;color:var(--ink-soft);margin-top:2px}
+
+  /* ---------- Game area ---------- */
+  .game-wrap{max-width:740px;margin:0 auto;padding:40px 24px 80px}
+  .game-container{background:var(--paper);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+
+  .progress-bar-wrap{padding:22px 28px 0}
+  .progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .progress-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .progress-count{font-size:13px;font-weight:700;color:var(--ink)}
+  .progress-track{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--aqua),var(--accent));border-radius:3px;transition:width .5s ease}
+
+  .question-panel{padding:32px 28px 28px}
+  .question-category{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 13px;border-radius:var(--radius-pill);display:inline-block;margin-bottom:16px}
+  .question-text{font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.3;margin-bottom:10px;color:var(--green)}
+  .question-desc{font-size:14.5px;color:var(--ink-soft);line-height:1.5;margin-bottom:26px}
+
+  .vote-options{display:grid;gap:12px}
+  .vote-btn{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:17px 20px;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;transition:all .2s;display:flex;align-items:center;gap:14px;width:100%}
+  .vote-btn:hover:not(.voted){background:var(--accent-tint);border-color:var(--accent);transform:translateX(4px)}
+  .vote-btn.selected{border-color:var(--aqua);background:var(--aqua-tint)}
+  .vote-btn.not-selected{opacity:.5}
+  .vote-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--paper);box-shadow:var(--shadow-sm)}
+  .vote-icon svg{width:20px;height:20px}
+  .vote-content{flex:1}
+  .vote-title{font-size:15.5px;font-weight:700;margin-bottom:3px;color:var(--ink)}
+  .vote-sub{font-size:12.5px;color:var(--ink-soft)}
+  .vote-bar-wrap{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden;display:none}
+  .vote-bar{height:100%;background:var(--aqua);border-radius:2px;transition:width .6s ease}
+  .vote-pct{font-size:12px;font-weight:700;color:#0E8C80;margin-top:4px;display:none}
+
+  .next-btn{display:block;width:100%;margin-top:20px;padding:15px;background:var(--accent);border:none;border-radius:var(--radius-pill);color:#fff;font-family:var(--font-body);font-size:15.5px;font-weight:700;cursor:pointer;transition:all .2s;opacity:0;pointer-events:none}
+  .next-btn.active{opacity:1;pointer-events:auto}
+  .next-btn:hover{background:var(--accent-dark)}
+
+  /* ---------- Results ---------- */
+  .results-panel{display:none;padding:40px 28px}
+  .results-panel.show{display:block}
+  .results-emoji{display:flex;justify-content:center;margin-bottom:14px}
+  .results-emoji svg{width:44px;height:44px}
+  .results-title{font-family:var(--font-display);font-weight:700;font-size:26px;text-align:center;margin-bottom:8px;color:var(--green)}
+  .results-sub{font-size:15px;color:var(--ink-soft);text-align:center;margin-bottom:30px;line-height:1.5}
+
+  .results-breakdown{margin-bottom:30px}
+  .breakdown-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+  .result-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .result-row-label{font-size:13.5px;font-weight:600;width:140px;flex-shrink:0;color:var(--ink)}
+  .result-row-bar-wrap{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .result-row-bar{height:100%;border-radius:4px;transition:width 1s ease}
+  .result-row-pct{font-size:13px;font-weight:700;width:36px;text-align:right;flex-shrink:0}
+
+  .profile-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:28px;text-align:center}
+  .profile-emoji{display:flex;justify-content:center;margin-bottom:10px}
+  .profile-emoji svg{width:34px;height:34px}
+  .profile-tag{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:6px}
+  .profile-name{font-family:var(--font-display);font-weight:700;font-size:21px;margin-bottom:8px;color:var(--green)}
+  .profile-desc{font-size:14px;color:var(--ink-soft);line-height:1.55}
+
+  .results-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .results-cta-row .btn{flex:1;justify-content:center;padding:14px 20px;font-size:14.5px}
+  .retry-row{text-align:center}
+  .retry-btn{background:transparent;border:1.5px solid var(--line);color:var(--ink-soft);padding:10px 22px;border-radius:var(--radius-pill);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+  .retry-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:32px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1080px;margin:0 auto}
+  .footer-copy{font-size:12px;color:var(--ink-soft)}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+  .footer-link{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.02em;transition:color .2s}
+  .footer-link:hover{color:var(--accent-dark)}
+
+  @media(max-width:600px){
+    .site-header{padding:16px 18px}
+    .header-ctas .btn-ghost{display:none}
+    .hero{padding:40px 20px 28px}
+    .hero-stat-row{gap:20px}
+    .game-wrap{padding:28px 16px 60px}
+    .question-panel{padding:24px 18px 20px}
+    .progress-bar-wrap{padding:18px 18px 0}
+    .results-cta-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="index.html">Back to Hub</a>
+    <a class="btn btn-accent" href="https://donate.stripe.com/14A8wP6QR4XkbUK5Te4c822" target="_blank" rel="noopener">Donate Today</a>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">For the Neighborhoods</p>
+  <h1 class="hero-title">Your Voice <em>Shapes</em><br>Your Neighborhood</h1>
+  <p class="hero-subtitle">You know Cleveland's streets better than anyone. Cast your votes on what matters most and see how your neighbors think about our city's future.</p>
+  <div class="hero-stat-row">
+    <div class="stat"><div class="stat-num">1M+</div><div class="stat-label">CLE Residents</div></div>
+    <div class="stat"><div class="stat-num">$500M</div><div class="stat-label">Invested in Neighborhoods</div></div>
+    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Years in Cleveland</div></div>
+  </div>
+</section>
+
+<div class="game-wrap">
+<div class="game-container">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-meta">
+      <span class="progress-label">Voting Progress</span>
+      <span class="progress-count" id="progressCount">0 of 6 topics</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="question-panel" id="questionPanel">
+    <div class="question-category" id="qCategory">Housing</div>
+    <div class="question-text" id="qText">Loading...</div>
+    <div class="question-desc" id="qDesc"></div>
+    <div class="vote-options" id="voteOptions"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Topic →</button>
+  </div>
+
+  <div class="results-panel" id="resultsPanel">
+    <div class="results-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 12H5z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M9 12l3 3 5-5"/></svg></div>
+    <div class="results-title">Your Cleveland Vision</div>
+    <div class="results-sub">Here's what your votes say about your priorities — and how you compare to the community.</div>
+
+    <div class="profile-box">
+      <div class="profile-emoji" id="profileEmoji"></div>
+      <div class="profile-tag">Your Civic Profile</div>
+      <div class="profile-name" id="profileName"></div>
+      <div class="profile-desc" id="profileDesc"></div>
+    </div>
+
+    <div class="results-breakdown">
+      <div class="breakdown-label">Your Priority Breakdown</div>
+      <div id="breakdownRows"></div>
+    </div>
+
+    <div class="results-cta-row">
+      <a class="btn btn-accent" href="https://donate.stripe.com/14A8wP6QR4XkbUK5Te4c822" target="_blank" rel="noopener">Support Vibrant Neighborhoods Today</a>
+      <a class="btn btn-outline-accent" href="https://www.clevelandfoundation.org/about-us/contact-us" target="_blank" rel="noopener">Stay Connected</a>
+    </div>
+    <div class="retry-row">
+      <button class="retry-btn" onclick="resetGame()">↺ Vote Again</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Back to Hub ↗</a>
+    <a class="footer-link" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a class="footer-link" href="https://donate.stripe.com/14A8wP6QR4XkbUK5Te4c822" target="_blank" rel="noopener">Donate ↗</a>
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    category:"Housing", catColor:"var(--cat-blue)",
+    text:"Cleveland needs more investment in...",
+    desc:"Where should resources go to strengthen neighborhoods and housing stability?",
+    options:[
+      {icon:"home",title:"Affordable Home Ownership",sub:"Help families buy and keep homes",value:"community"},
+      {icon:"building",title:"Mixed-Income Development",sub:"New construction with diverse price points",value:"growth"},
+      {icon:"tool",title:"Rehab & Preservation",sub:"Restore existing homes and historic buildings",value:"community"},
+      {icon:"tree",title:"Green Space & Amenities",sub:"Parks, playgrounds, and gathering places",value:"quality"}
+    ]
+  },
+  {
+    category:"Education", catColor:"var(--cat-aqua)",
+    text:"The biggest priority for Cleveland's youth is...",
+    desc:"What investment would make the most difference for our next generation?",
+    options:[
+      {icon:"book",title:"Reading & Early Literacy",sub:"Strong foundations before kindergarten",value:"community"},
+      {icon:"laptop",title:"Tech & STEM Skills",sub:"Preparing kids for tomorrow's jobs",value:"growth"},
+      {icon:"palette",title:"Arts & Creative Programs",sub:"Expression, culture, and identity",value:"quality"},
+      {icon:"users",title:"After-School & Mentorship",sub:"Safe spaces and positive role models",value:"community"}
+    ]
+  },
+  {
+    category:"Economy", catColor:"var(--cat-orange)",
+    text:"Cleveland's economy grows best when we invest in...",
+    desc:"What strategy creates the most lasting prosperity for residents?",
+    options:[
+      {icon:"factory",title:"Manufacturing & Trades",sub:"Blue-collar jobs with real wages",value:"growth"},
+      {icon:"flask",title:"Innovation & Startups",sub:"New companies, new industries",value:"growth"},
+      {icon:"cart",title:"Small Business & Corridors",sub:"Neighborhood shops and local entrepreneurs",value:"community"},
+      {icon:"cap",title:"Workforce Training",sub:"Connecting residents to existing jobs",value:"community"}
+    ]
+  },
+  {
+    category:"Environment", catColor:"var(--cat-mid)",
+    text:"For Cleveland's environment, the top priority is...",
+    desc:"How should we protect and improve our natural environment?",
+    options:[
+      {icon:"droplet",title:"Clean Water & Lake Erie",sub:"Protecting our most precious resource",value:"quality"},
+      {icon:"leaf",title:"Urban Greenways & Trails",sub:"Expanding parks and walking paths",value:"quality"},
+      {icon:"sun",title:"Renewable Energy Access",sub:"Clean power for all neighborhoods",value:"growth"},
+      {icon:"recycle",title:"Waste Reduction Programs",sub:"Recycling, composting, and cleanup",value:"community"}
+    ]
+  },
+  {
+    category:"Health", catColor:"var(--cat-pink)",
+    text:"Cleveland residents most need access to...",
+    desc:"What health investments would most improve daily life?",
+    options:[
+      {icon:"cross",title:"Affordable Primary Care",sub:"Doctors and clinics in every neighborhood",value:"community"},
+      {icon:"brain",title:"Mental Health Services",sub:"Counseling, crisis care, and support",value:"community"},
+      {icon:"bowl",title:"Healthy Food Access",sub:"Fresh produce in food deserts",value:"quality"},
+      {icon:"family",title:"Maternal & Child Health",sub:"Support for new families",value:"community"}
+    ]
+  },
+  {
+    category:"Arts & Culture", catColor:"var(--cat-red)",
+    text:"Cleveland's cultural identity is strongest when...",
+    desc:"What makes Cleveland a place people want to call home?",
+    options:[
+      {icon:"star",title:"Neighborhood Arts Programs",sub:"Culture in every community, not just downtown",value:"quality"},
+      {icon:"museum",title:"World-Class Institutions",sub:"Investing in our great museums and orchestras",value:"quality"},
+      {icon:"music",title:"Local Artists & Musicians",sub:"Supporting creative careers in Cleveland",value:"community"},
+      {icon:"flag",title:"Festivals & Public Events",sub:"Celebrating who we are, together",value:"community"}
+    ]
+  }
+];
+
+const ICONS = {
+  home:     '<path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+  tool:    '<path d="M9 15l-4.5 4.5a1.5 1.5 0 1 0 2 2L11 17"/><path d="M13 5l6 6-3 3-6-6z"/>',
+  tree:    '<circle cx="12" cy="9" r="6"/><path d="M12 15v7"/>',
+  book:    '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5z"/>',
+  laptop:  '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 20h20"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-1 .7-1.3 1.5-1.3H16a5 5 0 0 0 5-5c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
+  users:   '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15 20c.2-2 1.5-3.5 3.5-3.8"/>',
+  factory: '<path d="M3 21V10l5 4v-4l5 4v-4l5 4v7z"/><path d="M3 21h18"/>',
+  flask:   '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
+  cart:    '<circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/><path d="M3 4h2l2.2 11.4A2 2 0 0 0 9.2 17H17a2 2 0 0 0 2-1.6L20.5 8H6"/>',
+  cap:     '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+  droplet: '<path d="M12 2s7 8 7 13a7 7 0 1 1-14 0c0-5 7-13 7-13z"/>',
+  leaf:    '<path d="M5 19c9 0 15-6 15-15v-1h-1C10 3 5 10 5 18v1z"/><path d="M5 19c4-4 9-9 15-15"/>',
+  sun:     '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  recycle: '<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  cross:   '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',
+  brain:   '<path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v0a3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5v0a3 3 0 0 1-3 3h-1V3z"/>',
+  bowl:    '<path d="M4 12a8 8 0 0 1 16 0"/><path d="M3 12h18"/><path d="M12 4v3M8 5l1 3M16 5l-1 3"/>',
+  family:  '<circle cx="12" cy="9" r="4"/><path d="M8 21c0-4 2-6 4-6s4 2 4 6"/>',
+  star:    '<path d="M12 2l2.9 6.3 6.9.9-5 4.9 1.2 6.8L12 17.8 5.9 20.9l1.2-6.8-5-4.9 6.9-.9L12 2z"/>',
+  museum:  '<path d="M4 21h16"/><path d="M6 21V10M10 21V10M14 21V10M18 21V10"/><path d="M3 10l9-6 9 6"/>',
+  music:   '<circle cx="6" cy="18" r="2.3"/><circle cx="17" cy="16" r="2.3"/><path d="M8.3 18V5l11-2v13"/>',
+  flag:    '<path d="M5 3v18"/><path d="M5 4h12l-3 4 3 4H5"/>',
+  houses:  '<path d="M3 21V11l5-4 5 4v10"/><path d="M13 21v-7l4-3 4 3v7"/>',
+  rocket:  '<path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-1 3-2-2-2 2-1-3c-1-1-2-3-2-5 0-4 2-8 5-10z"/><circle cx="12" cy="10" r="1.5"/>'
+};
+function iconSvg(key, color){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]||''}</svg>`;
+}
+
+let current=0, userVotes=[], valueTally={community:0,growth:0,quality:0};
+
+function loadQuestion(){
+  const q=questions[current];
+  document.getElementById('progressCount').textContent=`${current} of ${questions.length} topics`;
+  document.getElementById('progressFill').style.width=`${(current/questions.length)*100}%`;
+  const catEl=document.getElementById('qCategory');
+  catEl.textContent=q.category;
+  catEl.style.background=`rgba(0,0,0,.05)`;
+  catEl.style.color=q.catColor;
+  document.getElementById('qText').textContent=q.text;
+  document.getElementById('qDesc').textContent=q.desc;
+  const opts=document.getElementById('voteOptions');
+  opts.innerHTML='';
+  q.options.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='vote-btn';
+    btn.dataset.idx=i;
+    btn.dataset.value=o.value;
+    btn.innerHTML=`<div class="vote-icon">${iconSvg(o.icon, q.catColor)}</div>
+      <div class="vote-content">
+        <div class="vote-title">${o.title}</div>
+        <div class="vote-sub">${o.sub}</div>
+        <div class="vote-bar-wrap"><div class="vote-bar" style="width:0%"></div></div>
+        <div class="vote-pct">0%</div>
+      </div>`;
+    btn.onclick=()=>selectVote(i,o.value);
+    opts.appendChild(btn);
+  });
+  document.getElementById('nextBtn').classList.remove('active');
+}
+
+let hasVoted=false;
+function selectVote(idx,value){
+  if(hasVoted)return;
+  hasVoted=true;
+  userVotes.push({q:current,choice:idx,value});
+  valueTally[value]=(valueTally[value]||0)+1;
+  const btns=document.querySelectorAll('.vote-btn');
+  // Simulated community votes
+  const simVotes=[
+    [42,28,18,12],[35,22,28,15],[30,38,20,12],[25,30,32,13],[40,25,20,15],[32,28,25,15]
+  ];
+  const sim=simVotes[current]||[25,25,25,25];
+  btns.forEach((btn,i)=>{
+    if(i===idx){btn.classList.add('selected')}else{btn.classList.add('not-selected')}
+    btn.classList.add('voted');
+    const barWrap=btn.querySelector('.vote-bar-wrap');
+    const bar=btn.querySelector('.vote-bar');
+    const pct=btn.querySelector('.vote-pct');
+    barWrap.style.display='block';
+    pct.style.display='block';
+    let p=i===idx?sim[i]+8:sim[i];
+    bar.style.width=`${Math.min(p,85)}%`;
+    pct.textContent=`${Math.min(p,85)}%`;
+  });
+  document.getElementById('nextBtn').classList.add('active');
+  if(current===questions.length-1){document.getElementById('nextBtn').textContent='See Your Results →'}
+}
+
+function nextQuestion(){
+  hasVoted=false;
+  current++;
+  if(current>=questions.length){showResults();return;}
+  loadQuestion();
+}
+
+function showResults(){
+  document.getElementById('progressCount').textContent=`${questions.length} of ${questions.length} topics`;
+  document.getElementById('progressFill').style.width='100%';
+  document.getElementById('questionPanel').style.display='none';
+  const rp=document.getElementById('resultsPanel');
+  rp.classList.add('show');
+
+  const profiles=[
+    {thresh:'community',icon:'houses',name:'The Community Champion',desc:'You believe Cleveland grows strongest from the ground up — investing in people, neighborhoods, and the bonds that hold communities together.'},
+    {thresh:'growth',icon:'rocket',name:'The Growth Catalyst',desc:'You see Cleveland\'s future in bold economic moves, innovation, and creating new opportunities that lift all residents.'},
+    {thresh:'quality',icon:'leaf',name:'The Quality-of-Life Advocate',desc:'You want Cleveland to be a beautiful, healthy, inspiring place — a city people choose to stay in and be proud of.'}
+  ];
+  const top=Object.entries(valueTally).sort((a,b)=>b[1]-a[1])[0][0];
+  const profile=profiles.find(p=>p.thresh===top)||profiles[0];
+  document.getElementById('profileEmoji').innerHTML=iconSvg(profile.icon, 'var(--accent-dark)');
+  document.getElementById('profileName').textContent=profile.name;
+  document.getElementById('profileDesc').textContent=profile.desc;
+
+  const breakdown=document.getElementById('breakdownRows');
+  const items=[
+    {label:'Community Focus',key:'community',color:'var(--aqua)'},
+    {label:'Growth & Economy',key:'growth',color:'var(--cat-orange)'},
+    {label:'Quality of Life',key:'quality',color:'var(--cat-pink)'}
+  ];
+  breakdown.innerHTML='';
+  const total=Object.values(valueTally).reduce((a,b)=>a+b,0)||1;
+  items.forEach(it=>{
+    const pct=Math.round(((valueTally[it.key]||0)/total)*100);
+    breakdown.innerHTML+=`<div class="result-row">
+      <span class="result-row-label">${it.label}</span>
+      <div class="result-row-bar-wrap"><div class="result-row-bar" style="width:${pct}%;background:${it.color}"></div></div>
+      <span class="result-row-pct" style="color:${it.color}">${pct}%</span>
+    </div>`;
+  });
+}
+
+function resetGame(){
+  current=0;userVotes=[];valueTally={community:0,growth:0,quality:0};hasVoted=false;
+  document.getElementById('questionPanel').style.display='block';
+  document.getElementById('resultsPanel').classList.remove('show');
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>

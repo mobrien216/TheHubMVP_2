@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – What's Your Child's Learning Style?</title>
+<meta name="description" content="A fun, 6-question quiz for parents and educators to discover a child's learning style — plus tips to help them thrive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Paralucent is a licensed display face — drop files into /fonts next to
+     this page to activate; the fallback stack below renders correctly
+     until then. */
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    /* ---- Anchor brand colors ---- */
+    --green:#164430;
+    --green-mid:#086C43;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* ---- This experience's primary accent: Pink ---- */
+    --accent:#C0629A;
+    --accent-dark:#9E4A7C;
+    --accent-tint:#F8E9F1;
+    --accent-tint-2:#F3DCEA;
+
+    /* ---- Supporting palette (confetti + icon variety) ---- */
+    --orange:#EE7331;
+    --aqua:#19B9A9;
+    --blue:#1A8DA9;
+    --gold:#F0B429;
+
+    --bg:#FDF8FB;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(192,98,154,0.18);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--bg);
+    min-height:100vh;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  img,svg{display:block}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(253,248,251,0.92);
+    backdrop-filter:blur(6px);
+    z-index:100;gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:11px 22px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-outline-accent{background:transparent;color:var(--accent-dark);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .btn-outline-accent:hover{background:var(--accent);color:#fff}
+  .btn-lg{padding:16px 32px;font-size:16px}
+  .btn:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+
+  /* ---------- Screens ---------- */
+  .screen{display:none;animation:fadeIn .4s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- Intro ---------- */
+  .hero{padding:64px 24px 40px;text-align:center;max-width:720px;margin:0 auto}
+  .hero-icon-row{display:flex;justify-content:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+  .hero-icon{
+    width:52px;height:52px;border-radius:50%;background:var(--accent-tint);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .hero-icon svg{width:26px;height:26px;stroke:var(--accent-dark)}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:18px}
+  .hero-title{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(34px,6vw,54px);line-height:1.08;color:var(--green);
+    margin-bottom:20px;letter-spacing:-.02em;
+  }
+  .hero-title .swash{color:var(--accent-dark)}
+  .hero-subtitle{font-size:18px;color:var(--ink-soft);max-width:560px;margin:0 auto 8px;font-weight:400}
+  .hero-note{font-size:13px;color:var(--ink-soft);font-style:italic;max-width:520px;margin:16px auto 32px}
+  .hero-cta{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero-meta{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+
+  /* ---------- Quiz ---------- */
+  .quiz-panel{
+    max-width:640px;margin:0 auto;padding:20px 24px 72px;
+  }
+  .progress-track{
+    width:100%;height:8px;background:var(--accent-tint-2);border-radius:var(--radius-pill);
+    overflow:hidden;margin-bottom:10px;
+  }
+  .progress-fill{height:100%;background:var(--accent);border-radius:var(--radius-pill);transition:width .35s ease;width:16.6%}
+  .progress-label{font-size:12.5px;color:var(--ink-soft);font-weight:600;letter-spacing:.03em;margin-bottom:36px;display:flex;justify-content:space-between}
+  .q-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:36px 30px;margin-bottom:22px}
+  .q-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:12px}
+  .q-title{font-family:var(--font-display);font-weight:700;font-size:24px;color:var(--green);line-height:1.3;margin-bottom:26px}
+  .q-options{display:flex;flex-direction:column;gap:12px}
+  .q-option{
+    display:flex;align-items:center;gap:14px;text-align:left;
+    background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+    padding:16px 18px;min-height:56px;cursor:pointer;width:100%;
+    font-size:15px;color:var(--ink);font-weight:400;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .q-option:hover{border-color:var(--accent);background:var(--accent-tint)}
+  .q-option:active{transform:scale(.99)}
+  .q-option.selected{border-color:var(--accent);background:var(--accent-tint);box-shadow:0 0 0 1px var(--accent) inset}
+  .q-option-icon{
+    width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--accent-tint-2);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .q-option-icon svg{width:17px;height:17px;stroke:var(--accent-dark)}
+  .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .quiz-nav .btn-ghost{padding:10px 18px;font-size:13px}
+  .quiz-skip-hint{font-size:12.5px;color:var(--ink-soft)}
+
+  /* ---------- Results ---------- */
+  .results-panel{max-width:680px;margin:0 auto;padding:56px 24px 80px;text-align:center;position:relative}
+  .result-badge{
+    width:96px;height:96px;border-radius:50%;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 24px;
+    box-shadow:var(--shadow-md);
+  }
+  .result-badge svg{width:48px;height:48px;stroke:#fff}
+  .result-kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}
+  .result-title{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,5.5vw,44px);color:var(--green);margin-bottom:14px;line-height:1.1}
+  .result-desc{font-size:17px;color:var(--ink-soft);max-width:520px;margin:0 auto 36px}
+  .tips-card{
+    background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);
+    padding:32px 28px;text-align:left;margin-bottom:32px;
+  }
+  .tips-card h3{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--green);margin-bottom:18px;text-align:center}
+  .tip-row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .tip-row:first-of-type{border-top:none;padding-top:0}
+  .tip-icon{width:30px;height:30px;border-radius:50%;background:var(--accent-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .tip-icon svg{width:15px;height:15px;stroke:var(--accent-dark)}
+  .tip-text{font-size:14.5px;color:var(--ink);line-height:1.55}
+  .tip-text strong{color:var(--green)}
+
+  .cta-section{
+    background:var(--green);border-radius:var(--radius-md);padding:40px 32px;color:#fff;
+    margin-bottom:24px;
+  }
+  .cta-section h3{font-family:var(--font-display);font-weight:700;font-size:22px;margin-bottom:10px}
+  .cta-section p{font-size:14.5px;color:rgba(255,255,255,.82);max-width:480px;margin:0 auto 24px;font-weight:300}
+  .cta-btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-on-dark{background:#fff;color:var(--green)}
+  .btn-on-dark:hover{background:var(--accent-tint);transform:translateY(-1px)}
+  .btn-outline-dark{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .btn-outline-dark:hover{box-shadow:inset 0 0 0 1.5px #fff;background:rgba(255,255,255,.08)}
+
+  .retake-link{background:none;border:none;color:var(--ink-soft);font-size:13.5px;text-decoration:underline;cursor:pointer}
+  .retake-link:hover{color:var(--accent-dark)}
+
+  /* ---------- Confetti ---------- */
+  #confettiLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:250}
+  .confetti-piece{position:absolute;top:-20px;border-radius:2px;opacity:0.95;animation:confettiFall linear forwards}
+  @keyframes confettiFall{
+    to{ transform: translateY(110vh) rotate(var(--rot)); opacity:0.9; }
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    border-top:1px solid var(--line);padding:32px 28px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+    max-width:900px;margin:0 auto;
+  }
+  .footer-copy{font-size:12px;color:var(--ink-soft)}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+  .footer-link{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.02em;transition:color .2s}
+  .footer-link:hover{color:var(--accent-dark)}
+
+  @media (max-width:640px){
+    .site-header{padding:16px 18px}
+    .hero{padding:44px 18px 30px}
+    .q-card{padding:26px 20px}
+    .results-panel{padding:40px 18px 60px}
+    .cta-section{padding:32px 22px}
+    .site-footer{padding:24px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="index.html">Back to Hub</a>
+    <a class="btn btn-accent" href="https://donate.stripe.com/14A00jb774Xk4si2H24c80u" target="_blank" rel="noopener">Donate Today</a>
+  </div>
+</header>
+
+<!-- ============ SCREEN 1: INTRO ============ -->
+<section class="screen active" id="screen-intro">
+  <div class="hero">
+    <div class="hero-icon-row" aria-hidden="true">
+      <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21c0-3.5-3.5-6-8-6s-8 2.5-8 6"/><circle cx="12" cy="8" r="4"/></svg></div>
+      <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-9C1 8.5 3 4 7 4c2 0 4 1.5 5 3.5C13 5.5 15 4 17 4c4 0 6 4.5 4.5 8-2.5 4.65-9.5 9-9.5 9z"/></svg></div>
+      <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M6 6l1.5 1.5M18 18l-1.5-1.5M6 18l1.5-1.5M18 6l-1.5 1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
+    </div>
+
+    <p class="hero-eyebrow">The Cleveland Foundation · Family &amp; Education</p>
+    <h1 class="hero-title">Every kid's a whole<br><span class="swash">vibe</span> — let's figure out theirs.</h1>
+    <p class="hero-subtitle">Your child is a joy, and it really does take a whole community to raise them right. Take our playful 2-minute quiz to uncover how your kid learns best — then get real tips to help them shine, at home and in the classroom.</p>
+    <p class="hero-note">Just for fun and reflection — every child is a wonderful, ever-changing mix of styles, not a single box.</p>
+
+    <div class="hero-cta">
+      <button class="btn btn-accent btn-lg" onclick="startQuiz()">Start the Quiz →</button>
+      <span class="hero-meta">6 quick questions · takes about 2 minutes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2: QUIZ ============ -->
+<section class="screen" id="screen-quiz">
+  <div class="quiz-panel">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label"><span id="progressText">Question 1 of 6</span><span id="progressPct">17%</span></div>
+
+    <div class="q-card">
+      <p class="q-eyebrow" id="qEyebrow">Playtime</p>
+      <h2 class="q-title" id="qTitle">When your child gets a brand-new toy, what do they do first?</h2>
+      <div class="q-options" id="qOptions"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="backBtn" onclick="goBack()">← Back</button>
+      <span class="quiz-skip-hint">Pick the answer that fits best — there's no wrong choice!</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3: RESULTS ============ -->
+<section class="screen" id="screen-results">
+  <div class="results-panel">
+    <div class="result-badge" id="resultBadge">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.9-5 4.9 1.2 6.8L12 17.8 5.9 20.9l1.2-6.8-5-4.9 6.9-.9L12 2z"/></svg>
+    </div>
+    <p class="result-kicker">Your child's learning style is...</p>
+    <h2 class="result-title" id="resultTitle">The Visual Explorer</h2>
+    <p class="result-desc" id="resultDesc">Your child thinks in pictures! Ideas click best when they can see them — in color, in motion, or laid out in front of them.</p>
+
+    <div class="tips-card">
+      <h3>3 ways to help them shine</h3>
+      <div id="tipsList"></div>
+    </div>
+
+    <div class="cta-section">
+      <h3>Help every child get a joyful start.</h3>
+      <p>The Cleveland Foundation invests in early learning, enrichment, and the educators and caregivers who show up for kids every day. Your support helps more children discover how they learn best.</p>
+      <div class="cta-btn-row">
+        <a class="btn btn-on-dark btn-lg" href="https://donate.stripe.com/14A00jb774Xk4si2H24c80u" target="_blank" rel="noopener">Support Childhood Education</a>
+        <a class="btn btn-outline-dark btn-lg" href="https://www.clevelandfoundation.org/about-us/contact-us" target="_blank" rel="noopener">Learn More</a>
+      </div>
+    </div>
+
+    <button class="retake-link" onclick="restartQuiz()">Retake the quiz</button>
+  </div>
+</section>
+
+<div id="confettiLayer" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Back to Hub ↗</a>
+    <a class="footer-link" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a class="footer-link" href="https://donate.stripe.com/14A00jb774Xk4si2H24c80u" target="_blank" rel="noopener">Donate ↗</a>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Learning-style quiz logic
+   Styles: V = Visual, A = Auditory, K = Kinesthetic, R = Reading/Writing
+   ============================================================ */
+
+const ICONS = {
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  ear: '<path d="M8 12a4 4 0 0 1 8 0c0 2-2 2-2 4a2 2 0 1 1-4 0"/><path d="M8 12V7a4 4 0 1 1 8 0v1"/>',
+  hand: '<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11.5V6a1.5 1.5 0 0 1 3 0v9c0 3-2 5-5 5h-1c-2 0-3-.7-4-2l-3-4.5a1.4 1.4 0 0 1 2.2-1.7L8 13"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5z"/>',
+  spark: '<path d="M12 2l2.9 6.3 6.9.9-5 4.9 1.2 6.8L12 17.8 5.9 20.9l1.2-6.8-5-4.9 6.9-.9L12 2z"/>'
+};
+
+const QUESTIONS = [
+  {
+    eyebrow: 'Playtime',
+    title: "When your child gets a brand-new toy, what do they do first?",
+    options: [
+      { style:'V', icon:'eye',  text:"Look it over closely — checking out every color and detail" },
+      { style:'A', icon:'ear',  text:"Ask a ton of questions about how it works" },
+      { style:'K', icon:'hand', text:"Just start playing with it — buttons, parts, all of it" },
+      { style:'R', icon:'book', text:"Look for instructions to read (or ask you to read them)" }
+    ]
+  },
+  {
+    eyebrow: 'Story time',
+    title: "During story time, your child lights up most when...",
+    options: [
+      { style:'V', icon:'eye',  text:"The book has bright, detailed pictures to pore over" },
+      { style:'A', icon:'ear',  text:"You use silly voices and read with big expression" },
+      { style:'K', icon:'hand', text:"They get to act out the story or hold props" },
+      { style:'R', icon:'book', text:"They try to “read” the words themselves" }
+    ]
+  },
+  {
+    eyebrow: 'New skills',
+    title: "When your child is learning something tricky (like tying shoes), they do best when you...",
+    options: [
+      { style:'V', icon:'eye',  text:"Show them step-by-step so they can watch closely" },
+      { style:'A', icon:'ear',  text:"Talk them through each step out loud" },
+      { style:'K', icon:'hand', text:"Let them try it hands-on, fumbles and all" },
+      { style:'R', icon:'book', text:"Give them a simple written or picture checklist" }
+    ]
+  },
+  {
+    eyebrow: 'Downtime',
+    title: "Your child's favorite way to unwind after a big day is...",
+    options: [
+      { style:'V', icon:'eye',  text:"Coloring, drawing, or flipping through a picture book" },
+      { style:'A', icon:'ear',  text:"Listening to music or chatting about their day" },
+      { style:'K', icon:'hand', text:"Running around, building, or moving their body" },
+      { style:'R', icon:'book', text:"Reading (or being read) a book, quietly" }
+    ]
+  },
+  {
+    eyebrow: 'At a party',
+    title: "At a birthday party, your child is happiest...",
+    options: [
+      { style:'V', icon:'eye',  text:"Taking in the decorations, colors, and who's doing what" },
+      { style:'A', icon:'ear',  text:"Singing along, chatting, or listening to the music" },
+      { style:'K', icon:'hand', text:"Running games, dancing, and moving nonstop" },
+      { style:'R', icon:'book', text:"Helping make the guest list or party plan" }
+    ]
+  },
+  {
+    eyebrow: "In class",
+    title: "If you asked their teacher, they'd probably say your child...",
+    options: [
+      { style:'V', icon:'eye',  text:"Pays close attention to charts, videos, and visuals" },
+      { style:'A', icon:'ear',  text:"Loves class discussions and talks through ideas" },
+      { style:'K', icon:'hand', text:"Learns best through hands-on projects and activities" },
+      { style:'R', icon:'book', text:"Enjoys writing, journaling, or reading independently" }
+    ]
+  }
+];
+
+const RESULTS = {
+  V: {
+    title: "The Visual Explorer",
+    desc: "Your child thinks in pictures! Ideas click best when they can see them — in color, in motion, or laid out right in front of them.",
+    tips: [
+      "Color-code homework, chores, or daily routines so patterns jump out at a glance.",
+      "Keep picture books, charts, and diagrams handy — let them <strong>draw</strong> an idea before writing it down.",
+      "Watch a short video together on a topic they're learning, then talk about what stuck."
+    ]
+  },
+  A: {
+    title: "The Sound Seeker",
+    desc: "Your child's ears lead the way! Conversation, rhythm, and stories are how ideas really click for them.",
+    tips: [
+      "Read aloud together often, and talk through the story afterward — the conversation is half the learning.",
+      "Turn facts into a rhyme, chant, or song — it'll stick far better than a flashcard.",
+      "Ask them to <strong>explain it back to you</strong> out loud. If they can teach it, they've learned it."
+    ]
+  },
+  K: {
+    title: "The Hands-On Hero",
+    desc: "Your child learns by doing! Sitting still to soak up a lesson just isn't their style — movement and touch are the magic ingredients.",
+    tips: [
+      "Build in hands-on projects, experiments, and building activities whenever you can.",
+      "Add movement breaks between homework tasks — a few jumping jacks resets their focus.",
+      "Try tracing letters or numbers in sand, playdough, or shaving cream instead of just on paper."
+    ]
+  },
+  R: {
+    title: "The Word Wizard",
+    desc: "Your child loves words! Reading, writing, and making lists help big ideas stick.",
+    tips: [
+      "Keep a shared journal or story notebook — even a few sentences a day builds the habit.",
+      "Make lists and label things around the house — it turns everyday words into a game.",
+      "Give them independent reading time and let them choose the books themselves."
+    ]
+  }
+};
+
+let currentQ = 0;
+const answers = new Array(QUESTIONS.length).fill(null);
+
+function iconSvg(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>';
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startQuiz(){
+  currentQ = 0;
+  answers.fill(null);
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQ];
+  document.getElementById('qEyebrow').textContent = q.eyebrow;
+  document.getElementById('qTitle').textContent = q.title;
+  document.getElementById('progressText').textContent = 'Question ' + (currentQ+1) + ' of ' + QUESTIONS.length;
+  const pct = Math.round(((currentQ+1)/QUESTIONS.length)*100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('backBtn').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+
+  const optionsWrap = document.getElementById('qOptions');
+  optionsWrap.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-option' + (answers[currentQ] === opt.style ? ' selected' : '');
+    btn.setAttribute('type','button');
+    btn.innerHTML = '<span class="q-option-icon">'+iconSvg(opt.icon)+'</span><span>'+opt.text+'</span>';
+    btn.onclick = () => selectAnswer(opt.style);
+    optionsWrap.appendChild(btn);
+  });
+}
+
+function selectAnswer(style){
+  answers[currentQ] = style;
+  renderQuestion();
+  setTimeout(() => {
+    if(currentQ < QUESTIONS.length - 1){
+      currentQ++;
+      renderQuestion();
+    } else {
+      showResults();
+    }
+  }, 260);
+}
+
+function goBack(){
+  if(currentQ > 0){
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function showResults(){
+  const tally = { V:0, A:0, K:0, R:0 };
+  answers.forEach(a => { if(a) tally[a]++; });
+  let winner = 'V', best = -1;
+  ['V','A','K','R'].forEach(k => { if(tally[k] > best){ best = tally[k]; winner = k; } });
+
+  const result = RESULTS[winner];
+  document.getElementById('resultTitle').textContent = result.title;
+  document.getElementById('resultDesc').textContent = result.desc;
+  const tipsList = document.getElementById('tipsList');
+  tipsList.innerHTML = '';
+  result.tips.forEach(tip => {
+    const row = document.createElement('div');
+    row.className = 'tip-row';
+    row.innerHTML = '<span class="tip-icon">'+iconSvg('spark')+'</span><span class="tip-text">'+tip+'</span>';
+    tipsList.appendChild(row);
+  });
+
+  showScreen('screen-results');
+  launchConfetti();
+}
+
+function restartQuiz(){
+  startQuiz();
+}
+
+/* ---- Confetti burst (pure DOM/CSS, no external libs) ---- */
+function launchConfetti(){
+  const layer = document.getElementById('confettiLayer');
+  layer.innerHTML = '';
+  const colors = ['#C0629A','#EE7331','#19B9A9','#1A8DA9','#F0B429','#164430'];
+  const count = 70;
+  for(let i=0;i<count;i++){
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    const size = 6 + Math.random()*6;
+    const isCircle = Math.random() > 0.5;
+    piece.style.left = (Math.random()*100) + 'vw';
+    piece.style.width = size + 'px';
+    piece.style.height = (isCircle ? size : size*2.2) + 'px';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    if(isCircle) piece.style.borderRadius = '50%';
+    piece.style.setProperty('--rot', (Math.random()*520 - 260) + 'deg');
+    const duration = 2.6 + Math.random()*1.8;
+    const delay = Math.random()*0.4;
+    piece.style.animationDuration = duration + 's';
+    piece.style.animationDelay = delay + 's';
+    layer.appendChild(piece);
+  }
+  setTimeout(() => { layer.innerHTML = ''; }, 5200);
+}
+</script>
+</body>
+</html>

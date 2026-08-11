@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – Impact Experiences Hub</title>
+<meta name="description" content="Nine interactive experiences from The Cleveland Foundation, each built for a different community of Clevelanders. Find the one that speaks to you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    --green:#164430;
+    --green-mid:#086C43;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* Hub is brand-neutral: green is the anchor, each card carries its own experience accent */
+    --pink:#C0629A;
+    --blue:#1A8DA9;
+    --orange:#EE7331;
+    --red:#CC1E4B;
+    --aqua:#19B9A9;
+    --tan:#B9AF9C;
+
+    --bg:#F5F4F1;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(22,68,48,0.14);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.55;overflow-x:hidden}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  img,svg{display:block}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(245,244,241,0.92);
+    backdrop-filter:blur(6px);z-index:100;gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:11px 22px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:#0F3423;transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:84px 24px 56px;text-align:center;max-width:800px;margin:0 auto}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:22px}
+  .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1.12;color:var(--green);margin-bottom:22px;letter-spacing:-.02em}
+  .title-line{display:block;text-align:center}
+  .word-swap{display:block;position:relative;height:1.15em;line-height:1.15;overflow:hidden;text-align:center}
+  .word-swap .w{position:absolute;left:0;top:0;width:100%;white-space:nowrap;opacity:0;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .35s linear .15s,color .3s ease;will-change:transform,opacity}
+  .word-swap .w.in{opacity:1;transform:translateY(0)}
+  .word-swap .w.out{opacity:0;transform:translateY(-105%);transition:transform .8s cubic-bezier(.7,0,.84,0),opacity .3s linear}
+  .hero-subtitle{font-size:18px;color:var(--ink-soft);max-width:600px;margin:0 auto 8px;font-weight:400}
+
+  /* ---------- Grid section ---------- */
+  .grid-section{padding:24px 24px 100px;max-width:1200px;margin:0 auto}
+  .grid-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  .grid-label::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--orange)}
+
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;position:relative}
+  a.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .card-accent{height:5px;width:100%}
+  .card-body{padding:26px 26px 22px;flex:1;display:flex;flex-direction:column}
+  .card-audience{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+  .card-title{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.3;color:var(--green);margin-bottom:10px}
+  .card-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:18px;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
+  .card-chip{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .card-arrow{font-size:14px;color:var(--ink-soft);transition:transform .2s ease, color .2s ease}
+  a.card:hover .card-arrow{transform:translateX(3px);color:var(--green)}
+
+  @media(max-width:640px){
+    .site-header{padding:16px 18px}
+    .hero{padding:56px 18px 40px}
+    .grid-section{padding:16px 16px 70px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="https://www.clevelandfoundation.org/about-us/contact-us" target="_blank" rel="noopener">Stay Connected</a>
+    <a class="btn btn-primary" href="https://www.clevelandfoundation.org/philanthropy-giving/ways-to-give/overview" target="_blank" rel="noopener">Ways to Give</a>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">The Cleveland Foundation · Impact Experiences</p>
+  <h1 class="hero-title">
+    <span class="title-line">Nine ways to find your</span>
+    <span class="title-line"><span class="word-swap" id="rotatingWord"><span class="w in" style="color:var(--pink)">cause</span></span></span>
+    <span class="title-line">in Cleveland.</span>
+  </h1>
+  <p class="hero-subtitle">Nine interactive experiences, nine different communities — one shared mission: a stronger, more connected Greater Cleveland. Explore the one that speaks to you.</p>
+</section>
+
+<section class="grid-section">
+  <div class="grid-label">Choose Your Experience</div>
+  <div class="cards-grid">
+
+    <a class="card" href="learning-style-quiz.html">
+      <div class="card-accent" style="background:var(--pink)"></div>
+      <div class="card-body">
+        <div class="card-audience">Care for Children</div>
+        <div class="card-title">What's Your Child's Learning Style?</div>
+        <div class="card-desc">A playful 6-question quiz for parents and educators that reveals how a child learns best — with real tips to help them thrive.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--pink)">Quiz</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="invest-in-growth.html">
+      <div class="card-accent" style="background:var(--blue)"></div>
+      <div class="card-body">
+        <div class="card-audience">For Business Leaders</div>
+        <div class="card-title">Vacant Land Today. Working Capital Tomorrow.</div>
+        <div class="card-desc">How site cleanup and de-risked capital clear the way for private investment — with an animated look at the growth curve.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--blue)">Story</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="anisfield-wolf.html">
+      <div class="card-accent" style="background:var(--orange)"></div>
+      <div class="card-body">
+        <div class="card-audience">For Bibliophiles</div>
+        <div class="card-title">Some Stories Rewrite How We See the World.</div>
+        <div class="card-desc">Meet the Anisfield-Wolf Book Awards — and add your own favorite titles to our shelf of books on racial justice and social equity.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--orange)">Interactive</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="for-environmentalists.html">
+      <div class="card-accent" style="background:var(--aqua)"></div>
+      <div class="card-body">
+        <div class="card-audience">For Environmentalists</div>
+        <div class="card-title">Cleveland's Emerald Necklace</div>
+        <div class="card-desc">An interactive map of the parks, trails, and waterways that ring Greater Cleveland — and what's at stake for each one.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--aqua)">Interactive Map</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="greater-northeast-ohio.html">
+      <div class="card-accent" style="background:var(--green-mid)"></div>
+      <div class="card-body">
+        <div class="card-audience">For Greater Northeast Ohio</div>
+        <div class="card-title">Where Lake Erie Meets Maple Country</div>
+        <div class="card-desc">A quick look at what Lake and Geauga counties bring to our region — wine trails, lighthouses, covered bridges, and sugar shacks.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--green-mid)">Regional Guide</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="neighborhood-vote.html">
+      <div class="card-accent" style="background:var(--red)"></div>
+      <div class="card-body">
+        <div class="card-audience">For the Neighborhoods</div>
+        <div class="card-title">Your Voice Shapes Your Neighborhood</div>
+        <div class="card-desc">Cast your vote across six community topics and see how your choices compare to your neighbors' — then discover your civic profile.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--red)">Interactive Vote</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="for-the-arts.html">
+      <div class="card-accent" style="background:var(--pink)"></div>
+      <div class="card-body">
+        <div class="card-audience">For the Arts</div>
+        <div class="card-title">Art Is How a Community Learns to See Itself</div>
+        <div class="card-desc">Meet six mid-sized arts organizations weaving creativity into the fabric of Greater Cleveland — and see how to support them.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--pink)">Interactive</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="for-the-people.html">
+      <div class="card-accent" style="background:var(--orange)"></div>
+      <div class="card-body">
+        <div class="card-audience">For the People</div>
+        <div class="card-title">You Have $1 Million. Build Your Cleveland.</div>
+        <div class="card-desc">Allocate a youth-investment budget across literacy, STEM, the arts, mentorship, athletics, and college prep — then watch your city rise.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--orange)">Interactive Game</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="for-health-and-wellbeing.html">
+      <div class="card-accent" style="background:var(--aqua)"></div>
+      <div class="card-body">
+        <div class="card-audience">For Health &amp; Wellbeing</div>
+        <div class="card-title">What Kind of Caregiver Are You?</div>
+        <div class="card-desc">A 10-question quiz to reveal your care archetype — and how the way you care for others shapes health across Greater Cleveland.</div>
+        <div class="card-foot">
+          <span class="card-chip" style="color:var(--aqua)">Quiz</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);padding:32px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1200px;margin:0 auto">
+  <span style="font-size:12px;color:var(--ink-soft)">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div style="display:flex;gap:22px;flex-wrap:wrap">
+    <a style="color:var(--ink-soft);text-decoration:none;font-size:12px" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a style="color:var(--ink-soft);text-decoration:none;font-size:12px" href="https://www.clevelandfoundation.org/philanthropy-giving/ways-to-give/overview" target="_blank" rel="noopener">Ways to Give ↗</a>
+  </div>
+</footer>
+
+<script>
+// Rotating hero word — each word paired with one of the experience accent colors.
+(function(){
+  var words = [
+    { text: 'cause',  color: 'var(--pink)'   },
+    { text: 'story',  color: 'var(--orange)' },
+    { text: 'growth', color: 'var(--blue)'   },
+    { text: 'home',   color: 'var(--aqua)'   },
+    { text: 'voice',  color: 'var(--green-mid)' }
+  ];
+  var idx = 0;
+  var container = document.getElementById('rotatingWord');
+  var timerId = null, cleanupId = null, rafId1 = null, rafId2 = null;
+
+  function resetToCurrentWord(){
+    if(timerId) clearTimeout(timerId);
+    if(cleanupId) clearTimeout(cleanupId);
+    if(rafId1) cancelAnimationFrame(rafId1);
+    if(rafId2) cancelAnimationFrame(rafId2);
+    timerId = cleanupId = rafId1 = rafId2 = null;
+    container.innerHTML = '';
+    var span = document.createElement('span');
+    span.className = 'w in';
+    span.style.color = words[idx].color;
+    span.textContent = words[idx].text;
+    container.appendChild(span);
+  }
+
+  function nextWord(){
+    var stale = container.querySelectorAll('.w');
+    stale.forEach(function(el){
+      if(!el.classList.contains('in')) el.parentNode && el.parentNode.removeChild(el);
+    });
+    var inWords = container.querySelectorAll('.w.in');
+    if(inWords.length > 1){ resetToCurrentWord(); }
+
+    var current = container.querySelector('.w.in');
+    idx = (idx + 1) % words.length;
+    var next = document.createElement('span');
+    next.className = 'w';
+    next.style.color = words[idx].color;
+    next.textContent = words[idx].text;
+    container.appendChild(next);
+
+    rafId1 = requestAnimationFrame(function(){
+      rafId2 = requestAnimationFrame(function(){
+        next.classList.add('in');
+        if(current){
+          current.classList.remove('in');
+          current.classList.add('out');
+        }
+      });
+    });
+    cleanupId = setTimeout(function(){
+      if(current && current.parentNode) current.parentNode.removeChild(current);
+    }, 850);
+
+    scheduleNext();
+  }
+
+  function scheduleNext(){
+    if(timerId) clearTimeout(timerId);
+    timerId = setTimeout(nextWord, 3000);
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible'){
+      resetToCurrentWord();
+      scheduleNext();
+    } else {
+      if(timerId) clearTimeout(timerId);
+      if(cleanupId) clearTimeout(cleanupId);
+      timerId = cleanupId = null;
+    }
+  });
+
+  scheduleNext();
+})();
+</script>
+</body>
+</html>

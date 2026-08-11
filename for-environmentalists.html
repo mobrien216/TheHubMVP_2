@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – Cleveland's Emerald Necklace</title>
+<meta name="description" content="Explore the Emerald Necklace — over 100 miles of parks, trails, and waterways encircling Greater Cleveland — and discover how The Cleveland Foundation helps protect it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    --green:#164430;
+    --green-mid:#086C43;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* This experience's primary accent: Aqua */
+    --accent:#19B9A9;
+    --accent-dark:#0E8C80;
+    --accent-tint:#E3F7F4;
+    --accent-tint-2:#C9EEE8;
+
+    /* Category legend colors (all from the core brand palette) */
+    --cat-park:#086C43;
+    --cat-trail:#1A8DA9;
+    --cat-lake:#19B9A9;
+    --cat-garden:#EE7331;
+    --orange:#EE7331;
+
+    --bg:#F5FBFA;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(25,185,169,0.2);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.55;overflow-x:hidden}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  img,svg{display:block}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(245,251,250,0.92);
+    backdrop-filter:blur(6px);z-index:1000;gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:11px 22px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-outline-accent{background:transparent;color:var(--accent-dark);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .btn-outline-accent:hover{background:var(--accent);color:#fff}
+  .btn-lg{padding:16px 32px;font-size:16px}
+  .btn:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 24px 36px;text-align:center;max-width:720px;margin:0 auto}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:16px}
+  .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,5.4vw,50px);line-height:1.12;color:var(--green);margin-bottom:16px;letter-spacing:-.02em}
+  .hero-title .swash{color:var(--accent-dark)}
+  .hero-subtitle{font-size:17px;color:var(--ink-soft);max-width:580px;margin:0 auto 32px;font-weight:400}
+
+  .stats-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-family:var(--font-display);font-weight:700;font-size:28px;color:var(--accent-dark)}
+  .stat-label{font-size:12px;color:var(--ink-soft);margin-top:2px;letter-spacing:.02em}
+
+  /* ---------- Map layout ---------- */
+  .map-section{max-width:1160px;margin:0 auto;padding:44px 24px 60px;display:grid;grid-template-columns:1fr 320px;gap:20px}
+  .map-container{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);position:relative;height:540px;background:var(--paper)}
+  #map{height:100%;width:100%}
+
+  .sidebar{display:flex;flex-direction:column;gap:14px}
+  .filter-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px}
+  .filter-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+  .filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:7px 14px;border-radius:var(--radius-pill);font-family:var(--font-body);font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px solid;background:var(--paper);transition:all .2s}
+  .chip.park{border-color:var(--cat-park);color:var(--cat-park)}
+  .chip.park.active{background:var(--cat-park);color:#fff}
+  .chip.trail{border-color:var(--cat-trail);color:var(--cat-trail)}
+  .chip.trail.active{background:var(--cat-trail);color:#fff}
+  .chip.lake{border-color:var(--cat-lake);color:var(--cat-lake)}
+  .chip.lake.active{background:var(--cat-lake);color:#0b2e29}
+  .chip.garden{border-color:var(--cat-garden);color:var(--cat-garden)}
+  .chip.garden.active{background:var(--cat-garden);color:#fff}
+
+  .spot-detail{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:20px;flex:1}
+  .spot-placeholder{text-align:center;padding:34px 6px;color:var(--ink-soft)}
+  .spot-placeholder span{font-size:30px;display:block;margin-bottom:10px}
+  .spot-placeholder p{font-size:13.5px;line-height:1.5}
+  .spot-emoji-big{font-size:34px;margin-bottom:10px}
+  .spot-type-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+  .spot-name{font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--green);margin-bottom:6px;line-height:1.25}
+  .spot-area{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+  .spot-desc{font-size:14px;color:var(--ink);line-height:1.55;margin-bottom:14px}
+  .spot-features{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .spot-feat{font-size:11px;padding:4px 10px;border-radius:12px;background:var(--bg);color:var(--ink-soft);border:1px solid var(--line)}
+  .spot-threat{font-size:13px;color:#9A4A1F;margin-bottom:16px;padding:10px 12px;border-radius:8px;background:#FDF1E7;border-left:3px solid var(--orange);line-height:1.45}
+  .spot-support-btn{display:block;width:100%;padding:12px;background:var(--accent);border:none;border-radius:var(--radius-pill);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;transition:all .2s}
+  .spot-support-btn:hover{background:var(--accent-dark)}
+
+  /* ---------- Leaflet overrides (light theme) ---------- */
+  .leaflet-popup-content-wrapper{background:var(--paper);border-radius:12px;box-shadow:0 8px 24px rgba(22,68,48,0.18)}
+  .leaflet-popup-tip{background:var(--paper)}
+  .leaflet-popup-content{font-family:var(--font-body);font-size:13px;padding:4px 2px}
+  .leaflet-popup-content h4{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:4px;color:var(--green)}
+  .leaflet-popup-content p{color:var(--ink-soft);line-height:1.4}
+  .leaflet-control-zoom a{background:var(--paper)!important;color:var(--green)!important}
+  .leaflet-control-attribution{font-size:10px!important}
+
+  /* ---------- CTA ---------- */
+  .cta-section{background:var(--green);border-radius:var(--radius-md);padding:48px 36px;color:#fff;margin:0 24px 60px;text-align:center}
+  .cta-section h3{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3.6vw,30px);margin-bottom:12px}
+  .cta-section p{font-size:15px;color:rgba(255,255,255,.82);max-width:540px;margin:0 auto 28px;font-weight:300}
+  .cta-btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-on-dark{background:#fff;color:var(--green)}
+  .btn-on-dark:hover{background:var(--accent-tint);transform:translateY(-1px)}
+  .btn-outline-dark{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .btn-outline-dark:hover{box-shadow:inset 0 0 0 1.5px #fff;background:rgba(255,255,255,.08)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:32px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1160px;margin:0 auto}
+  .footer-copy{font-size:12px;color:var(--ink-soft)}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+  .footer-link{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.02em;transition:color .2s}
+  .footer-link:hover{color:var(--accent-dark)}
+
+  @media(max-width:780px){
+    .map-section{grid-template-columns:1fr;padding:32px 18px 44px}
+    .map-container{height:380px}
+  }
+  @media(max-width:640px){
+    .site-header{padding:16px 18px}
+    .header-ctas .btn-ghost{display:none}
+    .hero{padding:44px 18px 28px}
+    .stats-row{gap:20px}
+    .cta-section{margin:0 16px 44px;padding:34px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="index.html">Back to Hub</a>
+    <a class="btn btn-accent" href="https://donate.stripe.com/eVqbJ17UVcpM2ka81m4c81O" target="_blank" rel="noopener">Donate Today</a>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">The Cleveland Foundation · For Environmentalists</p>
+  <h1 class="hero-title">Cleveland's <span class="swash">Emerald Necklace</span></h1>
+  <p class="hero-subtitle">Over 100 miles of parks, trails, and natural areas encircle Greater Cleveland — explore this extraordinary green ribbon and discover how the Cleveland Foundation helps protect it.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">23,000+</div><div class="stat-label">Acres Protected</div></div>
+    <div class="stat"><div class="stat-num">100mi</div><div class="stat-label">Of Connected Trails</div></div>
+    <div class="stat"><div class="stat-num">18M</div><div class="stat-label">Annual Park Visitors</div></div>
+  </div>
+</section>
+
+<div class="map-section">
+  <div class="map-container">
+    <div id="map"></div>
+  </div>
+
+  <div class="sidebar">
+    <div class="filter-card">
+      <div class="filter-label">Filter Locations</div>
+      <div class="filter-chips">
+        <button class="chip park active" onclick="filterMap('park',this)">🌳 Parks</button>
+        <button class="chip trail active" onclick="filterMap('trail',this)">🥾 Trails</button>
+        <button class="chip lake active" onclick="filterMap('lake',this)">💧 Waterways</button>
+        <button class="chip garden active" onclick="filterMap('garden',this)">🌸 Gardens</button>
+      </div>
+    </div>
+
+    <div class="spot-detail" id="spotDetail">
+      <div class="spot-placeholder">
+        <span>🗺️</span>
+        <p>Click any marker on the map to explore that location</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <h3>Help Protect Cleveland's Natural Crown</h3>
+  <p>The Emerald Necklace is one of America's great urban nature systems. Your support keeps it accessible, healthy, and growing for generations to come.</p>
+  <div class="cta-btn-row">
+    <a class="btn btn-on-dark btn-lg" href="https://donate.stripe.com/eVqbJ17UVcpM2ka81m4c81O" target="_blank" rel="noopener">Protect the Necklace</a>
+    <a class="btn btn-outline-dark btn-lg" href="https://www.clevelandfoundation.org/about-us/contact-us" target="_blank" rel="noopener">Stay Connected</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Back to Hub ↗</a>
+    <a class="footer-link" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a class="footer-link" href="https://donate.stripe.com/eVqbJ17UVcpM2ka81m4c81O" target="_blank" rel="noopener">Donate ↗</a>
+  </div>
+</footer>
+
+<script>
+const spots=[
+  {id:1, type:'park', lat:41.4658, lng:-81.8180, emoji:'🌳', name:'Rocky River Reservation',    area:'Olmsted Falls to Lake Erie',         desc:'A spectacular 4,000-acre valley carved by the Rocky River, stretching from Olmsted Falls to Lake Erie with 30+ miles of trails, meadows, and stunning gorge views.',                                                       features:['Fishing','Horseback Trails','Golf Course','Picnic Areas','Nature Center'], threat:'Invasive species threaten native wildflowers — Cleveland Foundation supports removal programs.'},
+  {id:2, type:'park', lat:41.5614, lng:-81.4467, emoji:'🦌', name:'North Chagrin Reservation',  area:'Willoughby Hills / Mayfield Village', desc:'One of the wildest corners of the Emerald Necklace — home to deer, red foxes, and 80+ bird species. Ancient beech-maple forests and glacial-carved gorges define its character.',                                         features:['Hiking','Birding','Cross-Country Ski','Squires Castle','Nature Center'],   threat:'Trail erosion from heavy use — restoration funding critically needed.'},
+  {id:3, type:'park', lat:41.5181, lng:-81.4750, emoji:'🌿', name:'South Chagrin Reservation',  area:'Bentleyville / Solon',               desc:'A quiet forested gem in the eastern suburbs featuring dramatic Chagrin River gorges, shaded ravines, and scenic overlooks. Popular for hiking and equestrian use.',                                                            features:['Hiking','Horse Trails','Picnic Areas','Scenic Overlooks','Sledding'],     threat:'Chagrin River bank erosion threatens trail infrastructure — stabilization funding needed.'},
+  {id:4, type:'park', lat:41.4969, lng:-81.5253, emoji:'🌲', name:'Acacia Reservation',         area:'Lyndhurst / Richmond Heights',       desc:'A former country club transformed into one of the newest green spaces in the Necklace. Features open meadows, ponds, and a restored landscape being returned to nature.',                                                         features:['Walking','Ponds','Open Meadows','Wildlife Viewing','Picnic Areas'],       threat:'New restoration habitat requires sustained investment to establish native plantings.'},
+  {id:5, type:'park', lat:41.4389, lng:-81.6917, emoji:'🏞️', name:'Brookside Reservation',      area:'Cleveland / Brooklyn',               desc:'A beloved urban retreat in southwest Cleveland featuring a historic pool complex, shaded ravines, and meadows. One of the most visited reservations by city residents.',                                                          features:['Swimming Pool','Picnic Shelters','Disc Golf','Sledding','Zoo Proximity'], threat:'Aging infrastructure in the pool and shelter areas requires capital investment.'},
+  {id:6, type:'park', lat:41.4156, lng:-81.6242, emoji:'🌳', name:'Garfield Park Reservation',  area:'Garfield Heights / Cleveland',       desc:'A historic reservation in southeast Cleveland with restored meadows, mature forest, and the scenic Mill Creek corridor. Rich in community history and close to urban neighborhoods.',                                         features:['Hiking','Picnic Areas','Creek Access','Meadows','Historic Features'],     threat:'Mill Creek restoration is underway — community investment sustains natural recovery.'},
+  {id:7, type:'park', lat:41.3900, lng:-81.6050, emoji:'🦅', name:'Bedford Reservation',        area:'Bedford / Walton Hills',             desc:'Features the dramatic Tinkers Creek Gorge — a National Natural Landmark — with towering shale walls, waterfalls, and old-growth hemlocks. A truly spectacular landscape.',                                                    features:['Gorge Hiking','Waterfalls','Old-Growth Forest','Birding','Bridle Trails'], threat:'Hemlock woolly adelgid threatens the iconic trees of the gorge — treatment funding needed.'},
+  {id:8, type:'park', lat:41.3339, lng:-81.6058, emoji:'🌄', name:'Brecksville Reservation',    area:'Brecksville / Broadview Heights',    desc:'The largest Metroparks reservation, featuring miles of interconnected trails through mature forest, open meadows, and along Chippewa Creek. Connects directly to the Ohio Erie Canal Towpath.',                            features:['Towpath Access','Nature Center','Deer Lookup','Bridle Trails','Sledding'], threat:'Invasive shrubs like buckthorn reduce forest understory — removal programs are ongoing.'},
+  {id:9, type:'park', lat:41.2218, lng:-81.7375, emoji:'🦢', name:'Hinckley Reservation',       area:'Hinckley Township',                  desc:'Famous for the annual return of buzzards each March 15th, Hinckley Lake and surrounding forest offer boating, fishing, and one of the most beloved wildlife traditions in the region.',                                       features:['Boating','Fishing','Swimming Beach','Buzzard Day','Picnic Areas'],        threat:'Hinckley Lake dam and spillway need ongoing maintenance and capital funding.'},
+  {id:10,type:'park', lat:41.3703, lng:-81.8025, emoji:'💧', name:'Mill Stream Run Reservation', area:'Strongsville / Berea',              desc:'Two distinct areas — Baldwin Lake and Bonnie Park — connected by Mill Stream Run Creek. Features a disc golf course, scenic creek valley, and restored meadow habitats.',                                                        features:['Disc Golf','Fishing','Creek Walks','Meadows','Picnic Areas'],             threat:'Creek bank restoration work is needed after repeated flood events.'},
+  {id:11,type:'park', lat:41.3411, lng:-81.7328, emoji:'🌱', name:'Big Creek Reservation',      area:'Middleburg Heights / Brooklyn',      desc:'A hidden gem following Big Creek through suburban southwest Cleveland, with restored wetlands and meadows providing critical habitat for migratory songbirds.',                                                            features:['Wetlands','Birding','Picnic Areas','Sledding Hill','Nature Walks'],       threat:'Stream channelization projects threaten natural hydrology — restoration in progress.'},
+  {id:12,type:'park', lat:41.3575, lng:-81.7539, emoji:'🌿', name:'West Creek Reservation',     area:'Parma / Middleburg Heights',         desc:'A newer addition to the Necklace, West Creek protects a mosaic of wetlands, streams, and forests in a highly urbanized area — a vital wildlife corridor in southwest Cleveland.',                                             features:['Wetlands','Wildlife Corridor','Hiking','Birding','Restored Meadows'],     threat:'Surrounded by development, this reservation depends on strong conservation investment.'},
+  {id:13,type:'lake', lat:41.5185, lng:-81.7000, emoji:'🌊', name:'Lakefront Reservation',      area:'Cleveland Lakefront',                desc:'Eight miles of Lake Erie shoreline parks — Edgewater, Villa Angela, Euclid Beach, and Gordon Park — with beaches, fishing piers, and skyline views. The northern anchor of the Necklace.',                                       features:['Swimming','Fishing Piers','Cycling','Skyline Views','Seasonal Events'],   threat:'Shoreline erosion and algal blooms threaten water quality — watershed protection is urgent.'},
+  {id:14,type:'lake', lat:41.5647, lng:-81.5025, emoji:'🐟', name:'Euclid Creek Reservation',   area:'Euclid / South Euclid',              desc:'A narrow wooded valley following Euclid Creek from the lake to suburban headwaters. Provides a critical green corridor through a densely developed eastern suburb with surprising biodiversity.',                               features:['Hiking','Creek Access','Birding','Wildlife Corridor','Picnic Areas'],     threat:'Euclid Creek channelization impacts water quality — natural restoration is ongoing.'},
+  {id:15,type:'lake', lat:41.4872, lng:-81.6917, emoji:'🐸', name:'Cuyahoga River Corridor',    area:'Flats to Cuyahoga Valley',           desc:'Once famous for catching fire in 1969, the Cuyahoga River is now a conservation success story — a testament to what community investment and environmental commitment can achieve.',                                            features:['Kayaking','Fishing','Historic Sites','Wildlife Viewing','Towpath Access'], threat:'Continued monitoring is needed to sustain the remarkable recovery of this river.'},
+  {id:16,type:'garden',lat:41.5089,lng:-81.6043, emoji:'🌸', name:'Cleveland Botanical Garden', area:'University Circle',                  desc:'A 10-acre oasis in University Circle with glass conservatories replicating ecosystems from Madagascar and Costa Rica alongside curated formal gardens and a beloved childrens garden.',                                       features:['Conservatory','Rose Garden','Childrens Garden','Events','Glasshouse'],    threat:'Community garden programs serve 2,000+ families — continued funding is essential.'}
+];
+
+const typeColors={park:'#086C43',trail:'#1A8DA9',lake:'#19B9A9',garden:'#EE7331'};
+const activeFilters=new Set(['park','trail','lake','garden']);
+let markers=[];
+
+const map=L.map('map',{center:[41.4100,-81.6400],zoom:10,zoomControl:true});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © Carto',maxZoom:19}).addTo(map);
+
+function createIcon(type){
+  const emoji={park:'🌳',trail:'🥾',lake:'💧',garden:'🌸'}[type]||'📍';
+  return L.divIcon({className:'',html:`<div style="width:36px;height:36px;border-radius:50%;background:${typeColors[type]};display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid #fff;box-shadow:0 3px 10px rgba(22,68,48,.28);cursor:pointer">${emoji}</div>`,iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-18]});
+}
+
+function renderMarkers(){
+  markers.forEach(m=>m.remove());
+  markers=[];
+  spots.filter(s=>activeFilters.has(s.type)).forEach(s=>{
+    const m=L.marker([s.lat,s.lng],{icon:createIcon(s.type)}).addTo(map);
+    m.bindPopup(`<h4>${s.emoji} ${s.name}</h4><p>${s.area}</p>`);
+    m.on('click',()=>showSpot(s));
+    markers.push(m);
+  });
+}
+
+function showSpot(s){
+  const d=document.getElementById('spotDetail');
+  d.innerHTML=`<div class="spot-emoji-big">${s.emoji}</div>
+    <div class="spot-type-tag" style="color:${typeColors[s.type]}">${s.type.toUpperCase()}</div>
+    <div class="spot-name">${s.name}</div>
+    <div class="spot-area">📍 ${s.area}</div>
+    <div class="spot-desc">${s.desc}</div>
+    <div class="spot-features">${s.features.map(f=>`<span class="spot-feat">${f}</span>`).join('')}</div>
+    <div class="spot-threat">${s.threat}</div>
+    <a class="spot-support-btn" href="https://donate.stripe.com/eVqbJ17UVcpM2ka81m4c81O" target="_blank" rel="noopener">Protect This Place →</a>`;
+}
+
+function filterMap(type,btn){
+  if(activeFilters.has(type)){
+    if(activeFilters.size>1){activeFilters.delete(type);btn.classList.remove('active');}
+  }else{
+    activeFilters.add(type);btn.classList.add('active');
+  }
+  renderMarkers();
+}
+
+renderMarkers();
+</script>
+</body>
+</html>

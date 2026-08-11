@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – Art Is How a Community Speaks</title>
+<meta name="description" content="Meet six partner arts organizations weaving creativity and human connection into the fabric of Greater Cleveland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    --green:#164430;
+    --green-mid:#086C43;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* This experience's primary accent: Pink, with the full palette used across partner cards */
+    --accent:#C0629A;
+    --accent-dark:#9E4A7C;
+    --accent-tint:#F8E9F1;
+
+    --pink:#C0629A;
+    --blue:#1A8DA9;
+    --orange:#EE7331;
+    --aqua:#19B9A9;
+    --red:#CC1E4B;
+
+    --bg:#FAF6F8;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(192,98,154,0.2);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.55;overflow-x:hidden}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  img,svg{display:block}
+  button{font-family:inherit}
+  section{padding:60px 0}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(250,246,248,0.92);
+    backdrop-filter:blur(6px);z-index:100;gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:11px 22px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-lg{padding:16px 32px;font-size:16px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:76px 24px 50px;text-align:center;max-width:760px;margin:0 auto;overflow:hidden}
+  .float-icon{position:absolute;opacity:0.5;animation:floaty ease-in-out infinite;}
+  .float-icon svg{width:100%;height:100%}
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-14px) rotate(8deg); }
+  }
+  .hero-eyebrow{position:relative;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:18px}
+  .hero-title{position:relative;font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5.6vw,52px);line-height:1.14;color:var(--green);margin-bottom:20px;letter-spacing:-.02em}
+  .hero-title .swash{color:var(--accent-dark)}
+  .hero-subtitle{position:relative;font-size:18px;color:var(--ink-soft);max-width:600px;margin:0 auto 32px;font-weight:400}
+  .hero-cta{position:relative;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+  /* ---------- Statement ---------- */
+  .statement{max-width:680px;margin:0 auto;text-align:center;padding-top:8px}
+  .statement p{font-family:var(--font-display);font-weight:400;font-size:clamp(19px,2.6vw,24px);line-height:1.5;color:var(--green)}
+  .statement p strong{font-weight:700;color:var(--accent-dark)}
+
+  /* ---------- Partner grid ---------- */
+  .block-label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:12px;text-align:center}
+  h2.block-title{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4vw,34px);color:var(--green);margin-bottom:14px;letter-spacing:-.01em;text-align:center}
+  .block-desc{font-size:15.5px;color:var(--ink-soft);max-width:560px;margin:0 auto 40px;text-align:center}
+
+  .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .partner-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:26px 24px;display:flex;flex-direction:column;border-top:5px solid var(--pink);transition:transform .2s ease, box-shadow .2s ease}
+  .partner-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .partner-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .partner-tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .partner-name{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--green);margin-bottom:8px;line-height:1.3}
+  .partner-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:18px;flex:1}
+  .partner-link{font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .partner-link:hover{text-decoration:underline}
+
+  /* ---------- CTA ---------- */
+  .cta-section{background:var(--green);border-radius:var(--radius-md);padding:48px 36px;color:#fff;margin:0 24px;text-align:center}
+  .cta-section h3{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3.6vw,30px);margin-bottom:12px}
+  .cta-section p{font-size:15px;color:rgba(255,255,255,.82);max-width:520px;margin:0 auto 28px;font-weight:300}
+  .btn-on-dark{background:#fff;color:var(--green)}
+  .btn-on-dark:hover{background:var(--accent-tint);transform:translateY(-1px)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:32px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1080px;margin:40px auto 0}
+  .footer-copy{font-size:12px;color:var(--ink-soft)}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+  .footer-link{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.02em;transition:color .2s}
+  .footer-link:hover{color:var(--accent-dark)}
+
+  @media (max-width:640px){
+    .site-header{padding:16px 18px}
+    .hero{padding:56px 18px 36px}
+    section{padding:44px 0}
+    .cta-section{margin:0 16px;padding:36px 22px}
+    .float-icon{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="index.html">Back to Hub</a>
+    <a class="btn btn-accent" href="https://donate.stripe.com/8x2fZh3EFcpM0c25Te4c832" target="_blank" rel="noopener">Donate Today</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="float-icon" style="top:8%; left:6%; width:30px; height:30px; animation-duration:6.5s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.3"/><circle cx="17" cy="16" r="2.3"/><path d="M8.3 18V5l11-2v13"/></svg>
+  </div>
+  <div class="float-icon" style="top:14%; right:8%; width:34px; height:34px; animation-duration:8s; animation-delay:.4s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-1 .7-1.3 1.5-1.3H16a5 5 0 0 0 5-5c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+  </div>
+  <div class="float-icon" style="bottom:10%; left:10%; width:28px; height:28px; animation-duration:7.2s; animation-delay:.8s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--aqua)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.9-5 4.9 1.2 6.8L12 17.8 5.9 20.9l1.2-6.8-5-4.9 6.9-.9L12 2z"/></svg>
+  </div>
+  <div class="float-icon" style="bottom:16%; right:6%; width:30px; height:30px; animation-duration:6.8s; animation-delay:1.2s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l4 4V6l-4 4z"/><path d="M15 8a4 4 0 0 1 0 8"/></svg>
+  </div>
+
+  <p class="hero-eyebrow">The Cleveland Foundation · For the Arts</p>
+  <h1 class="hero-title">Art is how a community<br>learns to <span class="swash">see itself</span>.</h1>
+  <p class="hero-subtitle">Long before Cleveland had a skyline, it had songs on porches, murals on brick, and stages in church basements. Art is the thread stitching strangers into neighbors — and it takes a whole community of makers, stages, and studios to keep it woven.</p>
+  <div class="hero-cta">
+    <a class="btn btn-accent btn-lg" href="https://donate.stripe.com/8x2fZh3EFcpM0c25Te4c832" target="_blank" rel="noopener">Support More Arts Today</a>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <p>Every mural, mixtape, and matinee is someone's way of saying <strong>I was here, I felt this, I made something of it.</strong> That's what these six partners protect — the human, handmade, slightly messy magic of creative expression.</p>
+</section>
+
+<!-- PARTNER GRID -->
+<section>
+  <div class="wrap">
+    <p class="block-label">Our Partner Organizations</p>
+    <h2 class="block-title">Meet the Makers of Cleveland's Creative Fabric</h2>
+    <p class="block-desc">Six organizations, six neighborhoods, one shared belief: that art belongs to everyone. Learn more about any of them below.</p>
+
+    <div class="partner-grid">
+
+      <div class="partner-card" style="border-top-color:var(--blue)">
+        <div class="partner-icon" style="background:#E4F3F6"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M3 10v4h3l4 4V6l-4 4z"/><path d="M15 8a4 4 0 0 1 0 8"/><path d="M18 5a8 8 0 0 1 0 14"/></svg></div>
+        <p class="partner-tag" style="color:var(--blue)">Arts Advocacy</p>
+        <h3 class="partner-name">Assembly for the Arts</h3>
+        <p class="partner-desc">Cleveland's arts advocate — working through policy, research, and direct services to expand support and equity for artists and creative organizations region-wide.</p>
+        <a class="partner-link" style="color:var(--blue)" href="https://assemblycle.org/" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <div class="partner-card" style="border-top-color:var(--orange)">
+        <div class="partner-icon" style="background:#FDEDE3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V15c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5"/></svg></div>
+        <p class="partner-tag" style="color:var(--orange)">Theatre &amp; Arts Education</p>
+        <h3 class="partner-name">Beck Center for the Arts</h3>
+        <p class="partner-desc">A Lakewood institution bringing professional and youth theatre, dance, music, and visual art to more than 30,000 people a year — for all ages and abilities.</p>
+        <a class="partner-link" style="color:var(--orange)" href="https://beckcenter.org/" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <div class="partner-card" style="border-top-color:var(--aqua)">
+        <div class="partner-icon" style="background:#E3F7F4"><svg viewBox="0 0 24 24" fill="none" stroke="var(--aqua)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 7v10M15 7v10"/></svg></div>
+        <p class="partner-tag" style="color:var(--aqua)">Community Theatre</p>
+        <h3 class="partner-name">Near West Theatre</h3>
+        <p class="partner-desc">A Detroit Shoreway stage where accessible, affordable productions turn neighbors of every background into performers, crew, and audience alike.</p>
+        <a class="partner-link" style="color:var(--aqua)" href="https://www.nearwesttheatre.org/" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <div class="partner-card" style="border-top-color:var(--pink)">
+        <div class="partner-icon" style="background:var(--accent-tint)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-1 .7-1.3 1.5-1.3H16a5 5 0 0 0 5-5c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg></div>
+        <p class="partner-tag" style="color:var(--pink)">Youth Arts Education</p>
+        <h3 class="partner-name">Rainey Institute</h3>
+        <p class="partner-desc">Since 1904, this Hough and Clark-Fulton institute has helped hundreds of Cleveland kids a year find their voice through music, dance, drama, and visual art.</p>
+        <a class="partner-link" style="color:var(--pink)" href="https://raineyinstitute.org/" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <div class="partner-card" style="border-top-color:var(--red)">
+        <div class="partner-icon" style="background:#FBE7EC"><svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <p class="partner-tag" style="color:var(--red)">Arts District</p>
+        <h3 class="partner-name">Gordon Square Arts District</h3>
+        <p class="partner-desc">Six theatres, restaurants, and an "arts-for-all" spirit anchor this walkable creative neighborhood on Cleveland's near West Side.</p>
+        <a class="partner-link" style="color:var(--red)" href="https://www.gordonsquare.org/" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <div class="partner-card" style="border-top-color:var(--green-mid)">
+        <div class="partner-icon" style="background:#DCEFE6"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green-mid)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="4" y="4" width="16" height="16" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M4 16l4-4 3 3 5-5 4 4"/></svg></div>
+        <p class="partner-tag" style="color:var(--green-mid)">Community Gallery &amp; Public Art</p>
+        <h3 class="partner-name">Heights Arts</h3>
+        <p class="partner-desc">A Cleveland Heights gallery connecting hundreds of regional artists with neighbors through exhibitions, concerts, and public art.</p>
+        <a class="partner-link" style="color:var(--green-mid)" href="https://www.heightsarts.org/" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="cta-section">
+    <h3>Every Gift Keeps a Stage Lit.</h3>
+    <p>From church-basement rehearsals to gallery openings on Lee Road, your support helps Cleveland's artists and arts organizations keep making room for everyone to create, perform, and belong.</p>
+    <a class="btn btn-on-dark btn-lg" href="https://donate.stripe.com/8x2fZh3EFcpM0c25Te4c832" target="_blank" rel="noopener">Support More Arts Today</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Back to Hub ↗</a>
+    <a class="footer-link" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a class="footer-link" href="https://donate.stripe.com/8x2fZh3EFcpM0c25Te4c832" target="_blank" rel="noopener">Donate ↗</a>
+  </div>
+</footer>
+
+</body>
+</html>

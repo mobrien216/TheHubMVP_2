@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – What Kind of Caregiver Are You?</title>
+<meta name="description" content="A 10-question quiz to reveal your caregiving archetype — and how the way you care for others shapes health and well-being across Greater Cleveland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    --green:#164430;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* This experience's primary accent: Aqua */
+    --accent:#19B9A9;
+    --accent-dark:#0E6F63;
+    --accent-tint:#E3F7F4;
+    --accent-tint-2:#C7EFEA;
+
+    /* Supporting palette (archetype variety, matches brand system) */
+    --blue:#1A8DA9;
+    --pink:#C0629A;
+    --mid:#086C43;
+    --red:#CC1E4B;
+    --orange:#EE7331;
+    --tan:#DBD5CA;
+
+    --bg:#F2FAF9;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(25,185,169,0.18);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.5;overflow-x:hidden}
+  img,svg{display:block}
+  button{font-family:inherit}
+  canvas#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(242,250,249,0.92);
+    backdrop-filter:blur(6px);
+    z-index:100;gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:11px 22px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-lg{padding:16px 32px;font-size:16px}
+  .btn:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+
+  /* ---------- Screens ---------- */
+  .screen{display:none;animation:fadeIn .4s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- Intro ---------- */
+  .hero{padding:60px 24px 40px;text-align:center;max-width:720px;margin:0 auto}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:18px}
+  .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,6vw,50px);line-height:1.12;color:var(--green);margin-bottom:18px;letter-spacing:-.02em}
+  .hero-title .swash{color:var(--accent-dark)}
+  .hero-subtitle{font-size:17px;color:var(--ink-soft);max-width:580px;margin:0 auto 8px;font-weight:400}
+  .hero-note{font-size:13px;color:var(--ink-soft);font-style:italic;max-width:520px;margin:16px auto 30px}
+  .hero-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:36px}
+  .hero-meta{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+
+  .archetype-teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin:0 auto}
+  .archetype-chip{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px 10px;text-align:center}
+  .archetype-chip .a-icon{width:36px;height:36px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+  .archetype-chip .a-icon svg{width:18px;height:18px}
+  .archetype-chip .name{font-size:12.5px;font-weight:700;color:var(--green);line-height:1.3}
+
+  /* ---------- Quiz ---------- */
+  .quiz-panel{max-width:640px;margin:0 auto;padding:24px 24px 72px}
+  .progress-track{width:100%;height:8px;background:var(--accent-tint-2);border-radius:var(--radius-pill);overflow:hidden;margin-bottom:10px}
+  .progress-fill{height:100%;background:var(--accent);border-radius:var(--radius-pill);transition:width .35s ease;width:0%}
+  .progress-label{font-size:12.5px;color:var(--ink-soft);font-weight:600;letter-spacing:.03em;margin-bottom:10px;display:flex;justify-content:space-between}
+  .step-dots{display:flex;gap:5px;justify-content:center;margin-bottom:30px}
+  .step-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s}
+  .step-dot.done{background:var(--accent)}
+  .step-dot.active{background:var(--green);transform:scale(1.3)}
+  .q-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:36px 30px;margin-bottom:22px}
+  .q-num{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:12px}
+  .q-title{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--green);line-height:1.35;margin-bottom:26px}
+  .answers{display:flex;flex-direction:column;gap:12px}
+  .ans-btn{
+    display:flex;align-items:center;gap:14px;text-align:left;
+    background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+    padding:16px 18px;min-height:56px;cursor:pointer;width:100%;
+    font-size:15px;color:var(--ink);font-weight:400;font-family:inherit;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .ans-btn:hover{border-color:var(--accent);background:var(--accent-tint)}
+  .ans-btn:active{transform:scale(.99)}
+  .ans-btn.selected{border-color:var(--accent);background:var(--accent-tint);box-shadow:0 0 0 1px var(--accent) inset}
+  .ans-letter{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--accent-tint-2);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .next-btn{margin-top:4px;width:100%;background:var(--accent);color:#fff;font-size:16px;font-weight:700;padding:16px;border-radius:var(--radius-pill);border:none;cursor:pointer;transition:all .2s;opacity:.4;pointer-events:none;font-family:var(--font-body)}
+  .next-btn.enabled{opacity:1;pointer-events:auto}
+  .next-btn.enabled:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+  /* ---------- Results ---------- */
+  .results-panel{max-width:680px;margin:0 auto;padding:52px 24px 80px;text-align:center;position:relative}
+  .result-badge{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:var(--shadow-md)}
+  .result-badge svg{width:48px;height:48px;stroke:#fff}
+  .result-kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}
+  .result-title{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,5.5vw,42px);color:var(--green);margin-bottom:14px;line-height:1.1}
+  .result-desc{font-size:16px;color:var(--ink-soft);max-width:540px;margin:0 auto 32px;line-height:1.6}
+
+  .trait-card-wrap{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:28px;margin-bottom:28px}
+  .trait-card-wrap h3{font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--green);margin-bottom:16px;text-align:center}
+  .trait-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .trait-card{background:var(--bg);border-radius:10px;padding:14px;text-align:left;display:flex;align-items:center;gap:10px}
+  .trait-card .t-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .trait-card .t-icon svg{width:15px;height:15px}
+  .trait-card .t-name{font-size:13px;font-weight:700;color:var(--ink)}
+
+  .score-bars{max-width:520px;margin:0 auto 32px;text-align:left}
+  .score-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+  .score-label{width:130px;text-align:right;color:var(--ink-soft);flex-shrink:0}
+  .score-track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .score-fill{height:100%;border-radius:4px;transition:width 1s ease;width:0%}
+
+  .cta-section{background:var(--green);border-radius:var(--radius-md);padding:40px 32px;color:#fff;margin-bottom:24px}
+  .cta-section h3{font-family:var(--font-display);font-weight:700;font-size:22px;margin-bottom:10px}
+  .cta-section p{font-size:14.5px;color:rgba(255,255,255,.82);max-width:480px;margin:0 auto 24px;font-weight:300}
+  .cta-btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-on-dark{background:#fff;color:var(--green)}
+  .btn-on-dark:hover{background:var(--accent-tint);transform:translateY(-1px)}
+  .btn-outline-dark{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .btn-outline-dark:hover{box-shadow:inset 0 0 0 1.5px #fff;background:rgba(255,255,255,.08)}
+
+  .retake-link{background:none;border:none;color:var(--ink-soft);font-size:13.5px;text-decoration:underline;cursor:pointer;font-family:inherit}
+  .retake-link:hover{color:var(--accent-dark)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:32px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:900px;margin:0 auto}
+  .footer-copy{font-size:12px;color:var(--ink-soft)}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+  .footer-link{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.02em;transition:color .2s}
+  .footer-link:hover{color:var(--accent-dark)}
+
+  @media (max-width:640px){
+    .site-header{padding:16px 18px}
+    .hero{padding:40px 18px 28px}
+    .archetype-teaser{grid-template-columns:repeat(2,1fr)}
+    .q-card{padding:26px 20px}
+    .results-panel{padding:36px 18px 60px}
+    .trait-grid{grid-template-columns:1fr}
+    .cta-section{padding:32px 22px}
+    .site-footer{padding:24px 18px}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="index.html">Back to Hub</a>
+    <a class="btn btn-accent" href="https://donate.stripe.com/3cI8wP8YZ3Tg2ka2H24c81Y" target="_blank" rel="noopener">Donate Today</a>
+  </div>
+</header>
+
+<!-- ============ SCREEN 1: INTRO ============ -->
+<section class="screen active" id="screen-intro">
+  <div class="hero">
+    <p class="hero-eyebrow">The Cleveland Foundation · Health &amp; Wellbeing</p>
+    <h1 class="hero-title">What kind of <span class="swash">caregiver</span> are you?</h1>
+    <p class="hero-subtitle">Whether you work in a clinic, a classroom, or your own living room, the way you show up for others has a shape. Answer 10 quick questions to find your care archetype — and see how it connects to the health of Greater Cleveland.</p>
+    <p class="hero-note">Just for fun and reflection — real care rarely fits in only one box.</p>
+    <div class="hero-cta">
+      <button class="btn btn-accent btn-lg" onclick="startQuiz()">Take the Quiz →</button>
+      <span class="hero-meta">10 quick questions · about 3 minutes</span>
+    </div>
+    <div class="archetype-teaser" id="archetypeTeaser"></div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2: QUIZ ============ -->
+<section class="screen" id="screen-question">
+  <div class="quiz-panel">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label"><span id="q-counter">Question 1 of 10</span><span id="q-pct">0%</span></div>
+    <div class="step-dots" id="step-dots"></div>
+
+    <div class="q-card">
+      <div class="q-num" id="q-num">Question 1</div>
+      <div class="q-title" id="q-text"></div>
+      <div class="answers" id="answers"></div>
+    </div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3: RESULTS ============ -->
+<section class="screen" id="screen-result">
+  <div class="results-panel">
+    <div class="result-badge" id="r-badge"></div>
+    <p class="result-kicker">Your Care Archetype</p>
+    <h2 class="result-title" id="r-title"></h2>
+    <p class="result-desc" id="r-desc"></p>
+
+    <div class="trait-card-wrap">
+      <h3>Your defining traits</h3>
+      <div class="trait-grid" id="r-traits"></div>
+    </div>
+
+    <div class="score-bars" id="score-bars"></div>
+
+    <div class="cta-section">
+      <h3>Care Like This Shapes a Healthier Cleveland.</h3>
+      <p>The Cleveland Foundation invests in the people and organizations expanding access to care and closing health gaps across every neighborhood. Your support helps caregivers like you reach more of Greater Cleveland.</p>
+      <div class="cta-btn-row">
+        <a class="btn btn-on-dark btn-lg" href="https://donate.stripe.com/3cI8wP8YZ3Tg2ka2H24c81Y" target="_blank" rel="noopener">Support Health &amp; Well-Being</a>
+        <a class="btn btn-outline-dark btn-lg" href="https://www.clevelandfoundation.org/about-us/contact-us" target="_blank" rel="noopener">Learn More</a>
+      </div>
+    </div>
+
+    <button class="retake-link" onclick="retakeQuiz()">Retake the quiz</button>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Back to Hub ↗</a>
+    <a class="footer-link" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a class="footer-link" href="https://donate.stripe.com/3cI8wP8YZ3Tg2ka2H24c81Y" target="_blank" rel="noopener">Donate ↗</a>
+  </div>
+</footer>
+
+<script>
+/* Palette-safe line icons (no emoji, colors always from the brand palette) */
+const ICONS={
+  flask:   '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
+  users:   '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15 20c.2-2 1.5-3.5 3.5-3.8"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+  shield:  '<path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/>',
+  brain:   '<path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v0a3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5v0a3 3 0 0 1-3 3h-1V3z"/>',
+  chart:   '<rect x="4" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="16" y="3" width="4" height="17"/>',
+  search:  '<circle cx="10" cy="10" r="6"/><path d="M20 20l-5-5"/>',
+  bolt:    '<path d="M13 2 3 14h7l-1 8 10-12h-7z"/>',
+  heart:   '<path d="M12 20s-7-4.35-9.33-9.03C1.4 8 2.6 4.5 6 4c2.2-.32 3.8 1 4.8 2.3C11.8 5 13.4 3.68 15.6 4c3.4.5 4.6 4 3.33 6.97C19 15.65 12 20 12 20z"/>',
+  ear:     '<path d="M8 15c-3 0-5-2-5-5 0-4 3-7 7-7 4 0 7 3 7 7v5a3 3 0 0 1-3 3"/><path d="M8 15a3 3 0 0 0 3 3"/>',
+  target:  '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
+  hands:   '<path d="M9 11V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V4a1.5 1.5 0 0 1 3 0v7"/><path d="M15 11.5V7a1.5 1.5 0 0 1 3 0v6c0 3.5-2 6-6 6h-1c-2.2 0-3.2-.9-4.2-2.3L4 13.8c-.5-.7 0-1.6.9-1.6.5 0 1 .3 1.3.7L8 15"/>',
+  link:    '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+  clipboard:'<rect x="6" y="4" width="12" height="17" rx="1.5"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+  megaphone:'<path d="M3 10v4a1 1 0 0 0 1 1h3l4 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/>',
+  gear:    '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  scale:   '<path d="M12 3v18"/><path d="M5 7h6M13 7h6"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  flag:    '<path d="M5 3v18"/><path d="M5 4h12l-3 4 3 4H5"/>',
+  arrowup: '<circle cx="12" cy="12" r="9"/><path d="M12 16V8M8 12l4-4 4 4"/>',
+  globe:   '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.8 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.8-4-9s1.5-6.5 4-9z"/>'
+};
+function iconSvg(key,color){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]||''}</svg>`;
+}
+
+const TINTS = { diagnostician:'#E3F1F5', caregiver:'#F8E9F1', teambuilder:'#E3F1EA', advocate:'#FBE7EC' };
+
+const ARCHETYPES = {
+  diagnostician:{label:'The Diagnostician',icon:'flask',color:'var(--blue)',desc:'You are driven by precision and evidence. You believe the best care starts with the right question — and you excel at cutting through noise to uncover root causes, patterns, and pathways to healing.',traits:[{icon:'brain',name:'Analytical'},{icon:'chart',name:'Data-Driven'},{icon:'search',name:'Detail-Oriented'},{icon:'bolt',name:'Decisive'}]},
+  caregiver:{label:'The Caregiver',icon:'heart',color:'var(--pink)',desc:'You lead with your heart. You see the whole person — not just the diagnosis — and your presence alone is healing. People trust you because you listen, you stay, and you genuinely care.',traits:[{icon:'heart',name:'Compassionate'},{icon:'ear',name:'Active Listener'},{icon:'target',name:'Patient-Centered'},{icon:'hands',name:'Empathetic'}]},
+  teambuilder:{label:'The Team Builder',icon:'building',color:'var(--mid)',desc:'You understand that great care is never delivered alone. You coordinate, communicate, and build systems that allow entire teams to perform at their best — creating environments where people and staff both thrive.',traits:[{icon:'link',name:'Collaborative'},{icon:'clipboard',name:'Systems-Thinker'},{icon:'megaphone',name:'Communicator'},{icon:'gear',name:'Process-Oriented'}]},
+  advocate:{label:'The Advocate',icon:'shield',color:'var(--red)',desc:'You fight for health equity. You understand that zip code, income, and race shape health outcomes — and you refuse to accept a two-tiered system. You push institutions, policies, and communities toward justice.',traits:[{icon:'scale',name:'Equity-Focused'},{icon:'flag',name:'Voice for the Voiceless'},{icon:'arrowup',name:'Persistent'},{icon:'globe',name:'Community-Rooted'}]}
+};
+
+const QUESTIONS = [
+  {text:'A new patient arrives with a complex, unclear presentation. Your instinct is to:',answers:[{text:'Systematically rule out every possibility before drawing conclusions',type:'diagnostician'},{text:'Sit with them, ask about their life, and listen for what\'s beneath the symptoms',type:'caregiver'},{text:'Immediately loop in the right specialists and coordinate a team approach',type:'teambuilder'},{text:'Ask about their living situation, access to food, and social determinants',type:'advocate'}]},
+  {text:'The most meaningful part of your work is:',answers:[{text:'Solving a medical puzzle no one else could crack',type:'diagnostician'},{text:'Watching someone go from scared to hopeful because you were present',type:'caregiver'},{text:'A perfectly orchestrated care handoff that protects the patient',type:'teambuilder'},{text:'Knowing the care you provided reached someone who otherwise would have gone without',type:'advocate'}]},
+  {text:'Your colleagues most often come to you for:',answers:[{text:'Your clinical expertise and sharp diagnostic instincts',type:'diagnostician'},{text:'Emotional grounding when the team is overwhelmed',type:'caregiver'},{text:'Help organizing a complex multi-team situation',type:'teambuilder'},{text:'Insight on how policy or systemic issues are affecting the people you serve',type:'advocate'}]},
+  {text:'Someone in your care can\'t afford their prescribed medication. You:',answers:[{text:'Research clinical alternatives that achieve the same outcome',type:'diagnostician'},{text:'Spend extra time walking them through every option and offer emotional support',type:'caregiver'},{text:'Coordinate with social work, pharmacy, and billing to find a solution',type:'teambuilder'},{text:'Document it as a systemic failure and push for change at the institutional level',type:'advocate'}]},
+  {text:'Your view on technology in caregiving is:',answers:[{text:'A game-changer — better data means better decisions',type:'diagnostician'},{text:'Useful, but nothing replaces the human connection',type:'caregiver'},{text:'Most valuable when it helps teams communicate and coordinate better',type:'teambuilder'},{text:'Only meaningful if it improves access for underserved populations',type:'advocate'}]},
+  {text:'You learn a new care protocol is being implemented poorly. You:',answers:[{text:'Analyze the data and make a detailed evidence-based case for adjusting it',type:'diagnostician'},{text:'Talk to frontline staff about how it\'s affecting people\'s experience',type:'caregiver'},{text:'Volunteer to lead the cross-functional team that fixes the rollout',type:'teambuilder'},{text:'Raise concerns about which populations are being disproportionately impacted',type:'advocate'}]},
+  {text:'Your ideal care system would prioritize:',answers:[{text:'Precision — exactly the right support for each individual',type:'diagnostician'},{text:'Humanizing care — everyone treated with dignity and warmth',type:'caregiver'},{text:'Integration — seamless coordination across every touchpoint',type:'teambuilder'},{text:'Equity — eliminating disparities in access and outcomes',type:'advocate'}]},
+  {text:'After a particularly tough day, you process it by:',answers:[{text:'Reviewing what happened to understand what you could learn from it',type:'diagnostician'},{text:'Talking with a trusted colleague about the emotional weight',type:'caregiver'},{text:'Debriefing with your team to see how you can improve next time',type:'teambuilder'},{text:'Channeling the frustration into advocacy or system change work',type:'advocate'}]},
+  {text:'A junior colleague is burning out. Your response is to:',answers:[{text:'Help them build better frameworks to reduce cognitive load',type:'diagnostician'},{text:'Check in regularly and prioritize their emotional wellbeing',type:'caregiver'},{text:'Work with leadership to reduce structural bottlenecks causing the strain',type:'teambuilder'},{text:'Connect them to resources and advocate for better working conditions systemically',type:'advocate'}]},
+  {text:'Your proudest caregiving achievement would be:',answers:[{text:'A call that saved someone\'s life when everyone else had missed it',type:'diagnostician'},{text:'Someone who said you were the first person who ever made them feel truly heard',type:'caregiver'},{text:'Building a care model that became a standard others replicate',type:'teambuilder'},{text:'Policy or program change that improved outcomes for an entire community',type:'advocate'}]}
+];
+
+let currentQ=0,scores={diagnostician:0,caregiver:0,teambuilder:0,advocate:0},selected=null;
+
+function renderTeaser(){
+  const el=document.getElementById('archetypeTeaser');
+  el.innerHTML=Object.entries(ARCHETYPES).map(([id,a])=>`
+    <div class="archetype-chip">
+      <div class="a-icon" style="background:${TINTS[id]}">${iconSvg(a.icon,a.color)}</div>
+      <div class="name">${a.label}</div>
+    </div>`).join('');
+}
+
+function startQuiz(){showScreen('screen-question');buildDots();renderQuestion()}
+function buildDots(){const c=document.getElementById('step-dots');c.innerHTML=QUESTIONS.map((_,i)=>`<div class="step-dot" id="dot-${i}"></div>`).join('')}
+function renderQuestion(){
+  const q=QUESTIONS[currentQ];
+  document.getElementById('q-counter').textContent=`Question ${currentQ+1} of ${QUESTIONS.length}`;
+  const pct=Math.round((currentQ/QUESTIONS.length)*100);
+  document.getElementById('q-pct').textContent=pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('q-num').textContent=`Question ${currentQ+1}`;
+  document.getElementById('q-text').textContent=q.text;
+  QUESTIONS.forEach((_,i)=>{const d=document.getElementById(`dot-${i}`);d.className='step-dot'+(i<currentQ?' done':i===currentQ?' active':'')});
+  const letters=['A','B','C','D'];
+  document.getElementById('answers').innerHTML=q.answers.map((a,i)=>`<button class="ans-btn" onclick="selectAnswer(${i},'${a.type}')"><span class="ans-letter">${letters[i]}</span><span>${a.text}</span></button>`).join('');
+  const nb=document.getElementById('next-btn');
+  nb.textContent=currentQ===QUESTIONS.length-1?'See My Results →':'Next →';
+  nb.className='next-btn';selected=null;
+}
+function selectAnswer(idx,type){document.querySelectorAll('.ans-btn').forEach(b=>b.classList.remove('selected'));document.querySelectorAll('.ans-btn')[idx].classList.add('selected');selected=type;document.getElementById('next-btn').classList.add('enabled')}
+function nextQuestion(){if(!selected)return;scores[selected]++;if(currentQ<QUESTIONS.length-1){currentQ++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}else{showResult()}}
+function showResult(){
+  const top=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const a=ARCHETYPES[top];
+  document.getElementById('r-badge').style.background=a.color;
+  document.getElementById('r-badge').innerHTML=iconSvg(a.icon,'#fff');
+  document.getElementById('r-title').textContent=a.label;
+  document.getElementById('r-desc').textContent=a.desc;
+  document.getElementById('r-traits').innerHTML=a.traits.map(t=>`<div class="trait-card"><div class="t-icon" style="background:${TINTS[top]}">${iconSvg(t.icon,a.color)}</div><div class="t-name">${t.name}</div></div>`).join('');
+  const total=QUESTIONS.length;
+  const order=['diagnostician','caregiver','teambuilder','advocate'];
+  document.getElementById('score-bars').innerHTML=order.map(k=>`<div class="score-row"><div class="score-label">${ARCHETYPES[k].label}</div><div class="score-track"><div class="score-fill" style="width:0%;background:${ARCHETYPES[k].color}" data-pct="${Math.round((scores[k]/total)*100)}%"></div></div></div>`).join('');
+  showScreen('screen-result');
+  setTimeout(()=>{document.querySelectorAll('.score-fill').forEach(el=>{el.style.width=el.dataset.pct})},200);
+  launchConfetti();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function retakeQuiz(){scores={diagnostician:0,caregiver:0,teambuilder:0,advocate:0};currentQ=0;selected=null;showScreen('screen-intro');window.scrollTo({top:0,behavior:'smooth'})}
+
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const colors=['#EE7331','#19B9A9','#C0629A','#1A8DA9','#086C43','#FFFFFF','#DBD5CA'];
+  const pieces=Array.from({length:160},()=>({x:Math.random()*canvas.width,y:-20-Math.random()*200,w:6+Math.random()*8,h:10+Math.random()*14,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*Math.PI*2,rotSpeed:(Math.random()-.5)*.15,vx:(Math.random()-.5)*3,vy:2.5+Math.random()*4,opacity:1}));
+  let frame=0;
+  function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);let alive=false;pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotSpeed;if(p.y>canvas.height*.7)p.opacity-=.015;if(p.opacity>0&&p.y<canvas.height+20){alive=true;ctx.save();ctx.globalAlpha=Math.max(0,p.opacity);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}});frame++;if(alive&&frame<300)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);}
+  draw();
+}
+
+renderTeaser();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleveland Foundation – Where Lake Erie Meets Maple Country</title>
+<meta name="description" content="East of Cleveland, Lake and Geauga counties round out Greater Northeast Ohio with wine trails, lighthouses, covered bridges, and sugar shacks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Bold.woff2') format('woff2'),
+         url('./fonts/Paralucent-Bold.woff') format('woff');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paralucent';
+    src: url('./fonts/Paralucent-Regular.woff2') format('woff2'),
+         url('./fonts/Paralucent-Regular.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root{
+    --green:#164430;
+    --ink:#1a1a1a;
+    --ink-soft: rgba(26,26,26,.68);
+    --paper:#FFFFFF;
+    --line: rgba(22,68,48,.12);
+
+    /* This experience's primary accent: Green-Mid */
+    --accent:#086C43;
+    --accent-dark:#054E30;
+    --accent-tint:#E3F1EA;
+    --accent-tint-2:#CCE6D8;
+
+    /* Supporting palette (county-card variety) */
+    --blue:#1A8DA9;
+    --orange:#EE7331;
+
+    --bg:#F6F8F5;
+
+    --font-display:'Paralucent','Poppins','Segoe UI',sans-serif;
+    --font-body:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(22,33,28,0.08);
+    --shadow-md: 0 12px 32px rgba(8,108,67,0.18);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  img,svg{display:block}
+  button{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;border-bottom:1px solid var(--line);
+    background:var(--bg);gap:12px;flex-wrap:wrap;
+  }
+  .logo-badge{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .logo-text{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .header-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.02em;
+    border-radius:var(--radius-pill);padding:10px 20px;cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn-ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px rgba(22,68,48,.3)}
+  .btn-ghost:hover{background:var(--green);color:#fff;box-shadow:inset 0 0 0 1.5px var(--green)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-outline-accent{background:transparent;color:var(--accent-dark);box-shadow:inset 0 0 0 1.5px var(--accent);font-size:13px;padding:10px 20px}
+  .btn-outline-accent:hover{background:var(--accent);color:#fff}
+
+  /* ---------- Hero (compact, above the fold) ---------- */
+  .hero{padding:40px 24px 8px;text-align:center;max-width:720px;margin:0 auto}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:14px}
+  .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.6vw,42px);line-height:1.12;color:var(--green);margin-bottom:14px;letter-spacing:-.02em}
+  .hero-subtitle{font-size:16px;color:var(--ink-soft);max-width:640px;margin:0 auto;font-weight:400}
+
+  /* ---------- County cards ---------- */
+  .counties{max-width:1080px;margin:0 auto;padding:32px 24px 8px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .county-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:28px 26px;display:flex;flex-direction:column;border-top:5px solid var(--accent)}
+  .county-card.geauga{border-top-color:var(--orange)}
+  .county-icon{width:42px;height:42px;border-radius:12px;background:var(--accent-tint);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .county-card.geauga .county-icon{background:#FDEDE3}
+  .county-icon svg{width:20px;height:20px;stroke:var(--accent-dark)}
+  .county-card.geauga .county-icon svg{stroke:var(--orange)}
+  .county-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:6px}
+  .county-card.geauga .county-tag{color:var(--orange)}
+  .county-name{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--green);margin-bottom:10px}
+  .county-desc{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:18px;flex:1}
+  .county-desc strong{color:var(--ink);font-weight:600}
+  .county-link{align-self:flex-start}
+
+  /* ---------- CTA ---------- */
+  .cta-section{background:var(--green);border-radius:var(--radius-md);padding:34px 32px;color:#fff;margin:32px 24px 40px;text-align:center;max-width:1080px;margin-left:auto;margin-right:auto}
+  .cta-section h3{font-family:var(--font-display);font-weight:700;font-size:22px;margin-bottom:8px}
+  .cta-section p{font-size:14px;color:rgba(255,255,255,.8);max-width:480px;margin:0 auto 20px;font-weight:300}
+  .btn-on-dark{background:#fff;color:var(--green)}
+  .btn-on-dark:hover{background:var(--accent-tint);transform:translateY(-1px)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1080px;margin:0 auto}
+  .footer-copy{font-size:12px;color:var(--ink-soft)}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-link{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.02em;transition:color .2s}
+  .footer-link:hover{color:var(--accent-dark)}
+
+  @media(max-width:780px){
+    .counties{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .site-header{padding:14px 18px}
+    .header-ctas .btn-ghost{display:none}
+    .hero{padding:32px 18px 4px}
+    .counties{padding:26px 16px 4px}
+    .cta-section{margin:26px 16px 32px;padding:28px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-badge" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">
+    <div class="logo-dot"></div>
+    <span class="logo-text">The Cleveland Foundation</span>
+  </a>
+  <div class="header-ctas">
+    <a class="btn btn-ghost" href="index.html">Back to Hub</a>
+    <a class="btn btn-accent" href="https://donate.stripe.com/28EfZh2ABahEbUK6Xi4c831" target="_blank" rel="noopener">Donate Today</a>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">The Cleveland Foundation · For Greater Northeast Ohio</p>
+  <h1 class="hero-title">Where Lake Erie meets maple country.</h1>
+  <p class="hero-subtitle">East of Cleveland, Lake and Geauga counties round out our region with wine trails and lighthouses, covered bridges and sugar shacks — proof that Greater Cleveland's story doesn't stop at the city line.</p>
+</section>
+
+<div class="counties">
+  <div class="county-card lake">
+    <div class="county-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/><path d="M12 3v8"/><path d="M8 6l4-3 4 3"/></svg></div>
+    <p class="county-tag">Lake County</p>
+    <h2 class="county-name">Ohio's Lake Erie Playground</h2>
+    <p class="county-desc">Home to <strong>Headlands Beach</strong>, Ohio's largest natural beach, the country's largest arboretum at <strong>Holden</strong>, and the award-winning wineries of the <strong>Grand River Valley</strong> — plus history at the Garfield Home and historic Kirtland.</p>
+    <a class="btn btn-outline-accent county-link" href="https://www.tourlakecounty.com/" target="_blank" rel="noopener">See What Else There Is To Do Here →</a>
+  </div>
+
+  <div class="county-card geauga">
+    <div class="county-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c9 0 15-6 15-15v-1h-1C10 3 5 10 5 18v1z"/><path d="M5 19c4-4 9-9 15-15"/></svg></div>
+    <p class="county-tag">Geauga County</p>
+    <h2 class="county-name">Rolling Hills &amp; Maple Country</h2>
+    <p class="county-desc">From the sugar shacks of <strong>maple syrup season</strong> to Chardon Square's markets, <strong>Debonne Vineyards</strong>, and scenic covered-bridge drives through Amish country, Geauga County is Northeast Ohio at its most unhurried.</p>
+    <a class="btn btn-outline-accent county-link" href="https://destinationgeauga.com/" target="_blank" rel="noopener">See What Else There Is To Do Here →</a>
+  </div>
+</div>
+
+<section class="cta-section">
+  <h3>Support the Whole Region</h3>
+  <p>Greater Cleveland's strength includes every county around it. Your gift helps The Cleveland Foundation invest across the whole region — not just the city center.</p>
+  <a class="btn btn-on-dark" href="https://donate.stripe.com/28EfZh2ABahEbUK6Xi4c831" target="_blank" rel="noopener">Donate Today</a>
+</section>
+
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 The Cleveland Foundation. All rights reserved.</span>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Back to Hub ↗</a>
+    <a class="footer-link" href="https://www.clevelandfoundation.org/" target="_blank" rel="noopener">clevelandfoundation.org ↗</a>
+    <a class="footer-link" href="https://donate.stripe.com/28EfZh2ABahEbUK6Xi4c831" target="_blank" rel="noopener">Donate ↗</a>
+  </div>
+</footer>
+
+</body>
+</html>
